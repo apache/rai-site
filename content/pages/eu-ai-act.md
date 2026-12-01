@@ -1,12 +1,6 @@
 Title: EU AI Act and copyright
 license: https://www.apache.org/licenses/LICENSE-2.0
 
-## DRAFT DOCUMENT
-
-**This document is an UNOFFICIAL DRAFT and should not be considered official
-policy.  Substantial changes may be made before being published as an official
-policy.  Direct any questions to discuss@rai.apache.org.**
-
 ## The EU AI Act and its impact on Apache projects
 
 The European Union's **Artificial Intelligence Act** (Regulation (EU) 2024/1689)
@@ -53,7 +47,7 @@ Deployers (such as an organization that uses a third-party AI service) must:
 - Label **AI-generated or manipulated text** that is published to inform the
   public on matters of public interest (e.g., topics related to politics,
   democracy, public administration, public health), **but only if** the text has
-  **not** undergone genuine human review or editorial control, and no natural or
+  **not** undergone genuine human review or editorial control, or no natural or
   legal person assumes editorial responsibility for the publication.
 
 ### The human-review exception
@@ -93,8 +87,10 @@ editorial responsibility for the publication.
   API docs, and design docs** are not "informing the public on matters of
   public interest" — they are technical materials, not news-like content on
   politics, democracy, public administration, or similar topics.
-- **Release notes** about a software release are also not "public interest
-  text" in the sense targeted by the Act.
+- **Release notes, project announcements, and security advisories** normally
+  pass through human PMC review, which satisfies the human-review exception;
+  under the [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html),
+  review AI-drafted public text before publishing it, or label it as AI-generated.
 - **Blog posts or press releases** on technology policy topics could fall
   closer to the line — but the ASF's normal review process (PMC review,
   committer oversight) would normally satisfy the human-review exception.
