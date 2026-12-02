@@ -5,13 +5,11 @@ license: https://www.apache.org/licenses/LICENSE-2.0
 
 The pages below share practical community best practices from the Apache Responsible AI initiative on using AI in Apache projects. They are community guidance rather than Foundation policy, and individual Apache projects remain self-governing under the Apache Way. For Foundation legal and licensing baselines on AI-assisted contributions, see the [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html).
 
-| Page                                                           | Description                                                                                      |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| [AI-generated code in Apache projects](ai-generated-code.html) | Guidelines for contributing code generated with AI tools to an Apache project                    |
-| [AI tool usage](ai-tool-usage.html)                            | Account-holder vendor rules, input confidentiality, indemnity, and operational considerations    |
-| [AI agents and AGENTS.md](agents-md.html)                      | Practical guardrails for repository `AGENTS.md` files                                            |
-| [US copyright law and AI](us-copyright-law.html)               | *Thaler v. Perlmutter*, US Copyright Office guidance, and what they mean for Apache contributors |
-| [EU AI Act and copyright](eu-ai-act.html)                      | EU AI Act timelines, transparency rules, and implications for ASF projects                       |
+| Page                                                           | Description                                                                                   |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| [AI-generated code in Apache projects](ai-generated-code.html) | Guidelines for contributing code generated with AI tools to an Apache project                 |
+| [AI tool usage](ai-tool-usage.html)                            | Account-holder vendor rules, input confidentiality, indemnity, and operational considerations |
+| [AI agents and AGENTS.md](agents-md.html)                      | Practical guardrails for repository `AGENTS.md` files                                         |
 
 ## Quick checklist for contributors
 
@@ -25,7 +23,7 @@ The pages below share practical community best practices from the Apache Respons
 
 5. **Maintain human oversight and editorial control.** You are responsible for what you commit. Review AI-generated code, understand it, and be able to explain what it does. For projects using coding agents, see [AI agents and AGENTS.md](agents-md.html).
 
-6. **Be aware of the EU AI Act.** If you or your project uses AI in ways that reach EU audiences (for example, public-facing chatbots or AI-drafted public-interest content), review the transparency obligations under Article 50 of Regulation (EU) 2024/1689. See [EU AI Act and copyright](eu-ai-act.html) for details.
+6. **Review or label public AI-generated text.** When publishing AI-generated text publicly (such as project announcements, blog posts, release notes, or website content), have a human review and take responsibility for it before publication, or label it clearly as AI-generated. See the [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html).
 
 ## Related
 

@@ -32,7 +32,7 @@ These rules apply to anything you produce that may reach a public channel, inclu
 
 ## Why these guardrails matter
 
-* **Human review before publication** keeps normal ASF committer oversight intact and supports the human-review exception for public-facing AI-drafted text under the [EU AI Act](eu-ai-act.html). The wording only helps when human review is genuine; rubber-stamping agent output unread defeats the purpose.
+* **Human review before publication** keeps normal ASF committer oversight intact and satisfies the human-review expectation for public-facing AI-drafted text in the [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html). The wording only helps when human review is genuine; rubber-stamping agent output unread defeats the purpose.
 * **Keeping ICLA representations human** avoids false provenance trails. Committers remain responsible for what they submit and merge.
 * **Preserving notices and license headers** prevents one of the most common mistakes coding agents make when formatting files, lifting helper functions across modules, or reorganizing repositories.
 
@@ -56,6 +56,5 @@ Some responsibilities belong outside `AGENTS.md` because an agent cannot reliabl
 * [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html)
 * [AI-generated code in Apache projects](ai-generated-code.html)
 * [AI tool usage](ai-tool-usage.html)
-* [EU AI Act and copyright](eu-ai-act.html)
 
 *Back to [Best practices](best-practices.html).*

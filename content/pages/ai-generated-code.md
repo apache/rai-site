@@ -52,6 +52,5 @@ Before contributing code generated or modified with an AI tool, consider the fol
 * See the [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html) for the official ASF legal policy.
 * See [AI tool usage](ai-tool-usage.html) for operational and account-holder considerations.
 * See [AI agents and AGENTS.md](agents-md.html) for practical repository guardrails.
-* See [US copyright law and AI](us-copyright-law.html) for the copyright background.
 
 *Back to [Best practices](best-practices.html).*
