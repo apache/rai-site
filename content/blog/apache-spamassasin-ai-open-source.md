@@ -5,11 +5,11 @@ Topics: spamassassin, ai, open source
 Summary: Apache SpamAssassin leverages AI Open Source ecosystem support program to harden its v4.0.3 release in record time.
 license: https://www.apache.org/licenses/LICENSE-2.0
 
-One of the ASF Responsible AI Initiative’s areas of oversight is to provide access to AI models and tooling. We’re pleased to be working closely with [Anthropic](https://www.anthropic.com/){:target="_blank"} to enable 10,000+ ASF Committers advance 200+ Apache Project codebases through access to the Claude for Open Source program.
+One of the ASF Responsible AI Initiative’s areas of oversight is to provide access to AI models and tooling. We’re pleased to be working closely with [Anthropic](https://www.anthropic.com/) to enable 10,000+ ASF Committers advance 200+ Apache Project codebases through access to the Claude for Open Source program.
 
 The benefits are tangible and substantive, helping ASF Projects accelerate development, improve security, and add value to their downstream users.
 
-We were pleased to receive the following message from Sidney Markowitz, former VP and current Project Management Committee (PMC) member of [Apache SpamAssassin](https://spamassassin.apache.org/){:target="_blank"}:
+We were pleased to receive the following message from Sidney Markowitz, former VP and current Project Management Committee (PMC) member of [Apache SpamAssassin](https://spamassassin.apache.org/):
 
 > I just wanted to give you an update on the awesome result that this
 > Claude access has resulted in the past six weeks since it arrived.
