@@ -13,7 +13,7 @@ We were pleased to receive the following message from Sidney Markowitz, former V
 
 > I just wanted to give you an update on the awesome result that this
 > Claude access has resulted in the past six weeks since it arrived.
-> 
+>
 > SpamAssassin 4.0.3 is about to have what I expect to be its final
 > release candidate today. For the first time ever, the test matrix on
 > CPAN is all green, because I was able to track down every stubborn
@@ -26,7 +26,7 @@ We were pleased to receive the following message from Sidney Markowitz, former V
 > weeks ago. A sweep of our decades accumulation of unresolved issues that
 > looks like it will allow me to close most of them quickly once the 4.0.3
 > release is out.
-> 
+>
 > I’m blown away with how effective this has been.
-> 
+>
 > Thanks so much!
