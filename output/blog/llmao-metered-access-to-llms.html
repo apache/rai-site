@@ -1,0 +1,233 @@
+<!doctype html>
+<html class="no-js" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apache LLMAO: metered access to LLMs for ASF projects - Apache Responsible AI</title>
+<link rel="icon" href="../images/rai-fins.svg" type="image/svg+xml">
+<link rel="shortcut icon" href="https://apache.org/favicons/favicon.ico">
+<meta name="description" content="Why the ASF built llm.apache.org, a metered gateway that gives every committer Foundation-backed access to LLM inference, and the requirements and build-or-borrow choices that...">
+<link href="../css/bootstrap.min.css" rel="stylesheet">
+<link href="../css/fontawesome.all.min.css" rel="stylesheet">
+<link href="../css/headerlink.css" rel="stylesheet">
+<link href="../css/app.css" rel="stylesheet">
+<link href="../highlight/github.min.css" rel="stylesheet">
+<script src="../highlight/highlight.min.js"></script>
+<script src="../js/mermaid.min.js"></script>
+<!-- pagefind search -->
+<link href="../_pagefind/pagefind-ui.css" rel="stylesheet">
+<script src="../_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', (event) => {
+      new PagefindUI({ element: "#pagefind-search", bundlePath: "../_pagefind/" });
+  });
+  var pageTitle = '';
+  if(pageTitle === '404'){
+      window.addEventListener('DOMContentLoaded', (event) => {
+          new PagefindUI({ element: "#page-404-search", bundlePath: "../_pagefind/" });
+      });
+  }
+</script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "default"
+  });
+</script>  </head>
+  <body class="d-flex flex-column h-100">
+<!-- nav bar -->
+<nav class="navbar navbar-expand-lg navbar-light rai-nav fixed-top" aria-label="Responsible AI Navigation">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="../index.html">
+      <img class="rai-mark" src="../images/rai-fins.svg" alt="" aria-hidden="true">
+      <img class="rai-wordmark" src="../images/rai-wordmark.svg" alt="Responsible AI Initiative">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarADP" aria-controls="navbarADP" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarADP">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="../about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="../what-we-do.html">What we do</a></li>
+        <li class="nav-item"><a class="nav-link" href="../projects.html">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="../strategy.html">Strategy</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">Best practices</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="../best-practices.html">Overview</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="../ai-generated-code.html">AI-generated code</a></li>
+            <li><a class="dropdown-item" href="../policy-recommendations.html">Policy recommendations</a></li>
+            <li><a class="dropdown-item" href="../tool-use-risk.html">Tool-use risk</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="../us-copyright-law.html">US copyright law</a></li>
+            <li><a class="dropdown-item" href="../eu-ai-act.html">EU AI Act</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="../get-involved.html">Get involved</a></li>
+        <li class="nav-item"><a class="nav-link" href="../faq.html">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="../whats-new.html">What's
+            New</a></li>
+        <li class="nav-item"><a class="nav-link" href="../blog/">Blog</a></li>
+        <li class="nav-item dropdown">
+          <a href="javascript:void(0)" class="nav-link dropdown-toggle hidden-xs" role="button" data-bs-toggle="dropdown"><span class="fa-solid fa-magnifying-glass" aria-hidden="true"></span> Search</a>
+          <ul class="search-form dropdown-menu">
+            <li>
+              <div id="pagefind-search" class="input-group" style="width: 100%; padding: 0 5px;"></div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item me-lg-3 my-2 my-lg-0">
+          <a class="rai-support" href="https://apache.org/foundation/initiatives/responsibleai">Support the initiative</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            The ASF
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="https://www.apache.org/">Foundation</a></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/rai-site/">Website repository</a></li>
+            <li><a class="dropdown-item" href="https://lists.apache.org/list.html?discuss@rai.apache.org">Mailing list archive</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/licenses/">License</a></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/foundation/thanks.html">Thanks</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/security/">Security</a></li>
+            <li><a class="dropdown-item" href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy policy</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>    <main class="flex-shrink-0">
+<!-- page contents -->
+<div id="contents">
+  <div class="bg-white rounded">
+    <div class="mx-auto">
+      <header class="rai-posthead">
+        <p class="rai-crumb"><a href="../blog/">&larr; Blog</a></p>
+        <h1>Apache LLMAO: metered access to LLMs for ASF projects</h1>
+        <p class="rai-meta">
+          <time datetime="2026-12-09T00:00:00+00:00">09 December 2026</time> · Greg Stein        </p>
+      </header>
+      <h2>Where LLMAO came from</h2>
+<p>It's no secret that the ASF was among the earliest open source foundations with a policy on generative AI-assisted contributions to our codebases. It has been in our thinking for a long while.</p>
+<p>Sometime in the Spring of 2026 it stopped being a question of whether coding assistants belonged in an open source workflow. Committers were already using them. Pull requests arrived with a Claude Code or Codex session behind them. People were running Pi against a local model to draft tests. The toothpaste was out of the tube ... nobody was getting it back in.</p>
+<p>What nagged at me was a much more boring question, the kind that Foundations exist to answer: who pays for the tokens?</p>
+<p>The ASF's mission is to produce software for the public good, at no cost to those using it. We've been singularly successful at that for 25+ years, and we got there by making sure participation never depended on what was in your wallet. If inference is now a routine input to making software, the way compilers and CI minutes are, then that principle has a new line item.</p>
+<p>The Foundation has roughly 200 project communities and about 10,000 committers (yes, really). A committer in a country where a $200/month subscription is a week's wages shouldn't be at a disadvantage against one who can expense it. A PMC shouldn't have to pass a hat around for API credits.</p>
+<p>So the question I kept putting into email threads and Slack channels was: given that inference tokens are now part of making software, how does the Foundation provide them to its communities and committers?</p>
+<p>LLMAO is the answer we built. The name is just the address, llm.apache.org, run together. This post is about how we got there, not how to use it. (the how-to lives at <a href="https://llm.apache.org/help">llm.apache.org/help</a>)</p>
+<h2>What the question actually demands</h2>
+<p>Say it out loud, and the question unpacks into a handful of requirements. None of them are negotiable for us.</p>
+<p>It has to use Apache identity. Every committer already has an ASF account, LDAP groups, and project memberships that the Foundation governs. Anything we built had to sign people in with that, not issue a second set of logins. OAuth against the ASF identity service was the only acceptable front door.</p>
+<p>Usage has to be attributed. Not for surveillance, but because the Foundation is spending money, or donated credits, or rented GPU hours, on behalf of projects. The Board and the Treasurer need to know what went where. A PMC needs to know whether its allowance is going to the project's work. So every request carries a key that says who and which project, and spend is recorded against it.</p>
+<p>It has to be limited, from day one. The Tragedy of the Commons isn't a metaphor here. It is what happens to any shared resource the week after it goes live without limits. A token allowance per project and rate limits per key were an early goal, not a hardening step we promised ourselves for later.</p>
+<p>It has to speak the dialect the tools already speak. The coding assistants talk OpenAI-compatible HTTP, and increasingly Anthropic's Messages API. If we made committers install a special client, we'd have failed before we started.</p>
+<p>It can't be tied to one model or one vendor. The thing committers point their tools at has to stay put while what sits behind it changes.</p>
+<h2>Donated tokens are not a plan</h2>
+<p>That last requirement had a corollary we recognized very early. Sponsors were generous with donated credits (and we are grateful), but you can't build a service for 10,000 people on a gift that can end at a quarter's notice. Donated tokens would be welcome as overflow, and as a way to offer frontier models ... they couldn't be what the service stood on.</p>
+<p>There was a second reason, and it mattered just as much. A great deal of what happens at Apache is private by design: PMC lists, security reports, the Board's own discussions. Committers were going to ask models about that material whether we liked it or not, and we didn't want it shipped off to a commercial provider's servers. Keeping inference on machines we rent and control was the only way to say, honestly, that a question about an embargoed vulnerability stays inside the Foundation.</p>
+<p>So we went to the Board for a budget to self-host open-weight models on rented GPUs. That decision shaped everything after it. The system had to know about machines, not just API keys: renting them, telling a fresh one what model to run, noticing when it came up or fell over, and keeping the roster of what was serving in step with what the router believed. Capacity planning became a real question with a dollar sign on it, and we needed data to answer it.</p>
+<p>It also meant we got to choose what to serve. Open-weight models differ a lot in what they're good at, and a project writing Rust has different needs from one answering mailing-list questions. So the catalog offers a range, people and communities pick, and we're building the tooling to see how each model actually performs on our traffic and recommend one.</p>
+<p>We can put a new open-weight model in front of committers in about the time it takes to rent a GPU. A recipe goes into the catalog, a machine is rented, and when the model is serving, it appears for anyone with a key. When a model turns out to be a dud, it goes away just as fast. New releases become experiments rather than procurements. No amount of donated commercial access would've given us that.</p>
+<h2>Build or borrow</h2>
+<p>Borrow. The ASF is a software foundation, and the temptation to build all of this ourselves was real. It would've been a mistake. Our tooling team is small, and every hour spent reinventing a key store or a rate limiter is an hour not spent on the parts that are actually specific to Apache.</p>
+<p>So the decision rule was simple: use free and open source software wherever it already does the job, and write only the Apache-shaped piece ourselves.</p>
+<p>That led to <a href="https://github.com/BerriAI/litellm">LiteLLM</a>. It's open source, it fronts dozens of model providers behind one OpenAI-compatible API, and in what it calls "proxy mode" it does the things we needed: keys, teams with allowances, rate limits, spend logging, routing, and hooks for our own logic.</p>
+<p>LiteLLM calls that a proxy. I've never liked the word for this. To the person using it, it is simply the place you send your requests. I think of it as a router: the request comes in with a key, and it decides where it goes, and whether it should go at all.</p>
+<p>LiteLLM keeps its state in Postgres, so Postgres it was. We didn't want to be clever about databases either.</p>
+<p>That left the piece nobody was going to write for us: the thing that knows what an Apache project is, what a committer is, which PMC someone sits on, and how any of that maps onto LiteLLM's notion of teams and keys. We call that the "portal", and internally we talk about it as the "seam". It's where the Foundation's view of the world meets the router's, and where users and admins get pages that make sense to them instead of raw LiteLLM administration.</p>
+<p>The portal signs you in with your ASF account, knows your projects from LDAP, lets you mint and revoke keys, and shows which models are available and how they're hosted. Admins get a view of the machines, the allowances, and the capacity. It never carries a prompt. Your tool talks to the router; the portal only arranges things so that it works.</p>
+<p><img alt="The LLMAO portal at llm.apache.org" src="../images/llmao-portal.png"/></p>
+<h2>Why it matters</h2>
+<p>The thing I care about most isn't the software. It's that a committer on any Apache project can sign in once, get a key, point their editor at it, and have the Foundation stand behind the inference ... the same way the Foundation stands behind their repository and their mailing list. Nobody should have to ask permission, or pull out a credit card, to participate fully in the way software is now made.</p>
+<p>That's the mission, applied to a new kind of cost. LLMAO is just the first answer. ... and not only for Apache. A few other open source foundations have already asked about running it for their communities, and we're talking. Join us!</p>
+<p>LLMAO is available to all ASF committers. Get started at <a href="https://llm.apache.org/">llm.apache.org</a>.</p>
+
+      <p class="rai-tags">
+<span class="rai-tag">llmao</span><span class="rai-tag">infrastructure</span><span class="rai-tag">community</span>      </p>
+      <div class="rai-postfoot">
+        <a href="../blog/">&larr; All posts</a>
+        <a href="https://github.com/apache/rai-site/tree/main/content/blog/llmao-metered-access-to-llms.md">Edit this page</a>
+      </div>
+    </div>
+  </div>
+</div>    <!-- footer -->
+    <footer class="rai-footer">
+      <div class="rai-footer-inner">
+        <div>
+          <h4>Initiative</h4>
+          <ul>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../what-we-do.html">What we do</a></li>
+            <li><a href="../best-practices.html">Best practices</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../blog/">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Participate</h4>
+          <ul>
+            <li><a href="../get-involved.html">Get involved</a></li>
+            <li><a href="https://lists.apache.org/list.html?discuss@rai.apache.org">Mailing list</a></li>
+            <li><a href="https://infra.apache.org/slack.html">ASF Slack</a></li>
+            <li><a href="https://github.com/apache/rai-site">Source repository</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="https://apache.org/foundation/initiatives/responsibleai">Support the initiative</a></li>
+            <li><a href="https://news.apache.org/foundation/entry/the-apache-software-foundation-launches-10m-responsible-ai-initiative-with-initial-1-75m-donation">Announcement</a></li>
+            <li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Foundation</h4>
+          <ul>
+            <li><a href="https://www.apache.org/">apache.org</a></li>
+            <li><a href="https://www.apache.org/licenses/">License</a></li>
+            <li><a href="https://www.apache.org/security/">Security</a></li>
+            <li><a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rai-legal">
+        Copyright 2026, <a href="https://www.apache.org/">The Apache Software Foundation</a>, licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.<br>
+        Apache&reg; and the Apache logo are trademarks or registered trademarks of The Apache Software Foundation.
+      </div>
+    </footer>    </main>
+    <script src="../js/bootstrap.bundle.min.js" integrity="sha384-TYMA+uAx4f43rilxPIhmlqA+Vi+xbyMe+YVR3BcL15NyHLqd+7WYNtyBPdayiOPx"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+      function decodeHtmlEntities(str) {
+        const txt = document.createElement("textarea");
+        txt.innerHTML = str;
+        return txt.value;
+      }
+      document.querySelectorAll("pre > code.language-mermaid").forEach((code, i) => {
+        let decoded = decodeHtmlEntities(code.innerHTML);
+        // Normalize whitespace
+        decoded = decoded.replace(/\t/g, "    ");
+        decoded = decoded.replace(/^\s*\n/, "").replace(/\n\s*$/, "");
+        const div = document.createElement("div");
+        div.className = "mermaid";
+        div.textContent = decoded;
+        code.parentElement.replaceWith(div);
+        console.log(`=== Mermaid block ${i} ===`);
+        console.log(decoded);
+      });
+      // Mermaid v10+ runs asynchronously
+      mermaid.run({ querySelector: ".mermaid" })
+        .catch(err => {
+          console.error("Mermaid rendering failed:", err);
+        });
+      });
+    </script>
+    <script>hljs.highlightAll();</script>  </body>
+</html>
