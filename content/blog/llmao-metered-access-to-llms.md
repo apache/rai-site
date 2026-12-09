@@ -7,7 +7,7 @@ license: https://www.apache.org/licenses/LICENSE-2.0
 
 ## Where LLMAO came from
 
-It's no secret that the ASF was among the earliest open source foundations with a policy on generative AI-assisted contributions to our codebases. It has been in our thinking for a long while.
+It's no secret that the ASF was [among the earliest open source foundations with a policy on generative AI-assisted contributions](https://redmonk.com/kholterhoff/2026/02/26/generative-ai-policy-landscape-in-open-source/) to our codebases. It has been in our thinking for a long while.
 
 Sometime in the Spring of 2026 it stopped being a question of whether coding assistants belonged in an open source workflow. Committers were already using them. Pull requests arrived with a Claude Code or Codex session behind them. People were running Pi against a local model to draft tests. The toothpaste was out of the tube ... nobody was getting it back in.
 
