@@ -1,0 +1,255 @@
+<!doctype html>
+<html class="no-js" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best practices - Apache Responsible AI</title>
+<link rel="icon" href="images/rai-fins.svg" type="image/svg+xml">
+<link rel="shortcut icon" href="https://apache.org/favicons/favicon.ico">
+<meta name="description" content="The Apache Software Foundation Responsible AI initiative">
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/fontawesome.all.min.css" rel="stylesheet">
+<link href="css/headerlink.css" rel="stylesheet">
+<link href="css/app.css" rel="stylesheet">
+<link href="highlight/github.min.css" rel="stylesheet">
+<script src="highlight/highlight.min.js"></script>
+<script src="js/mermaid.min.js"></script>
+<!-- pagefind search -->
+<link href="_pagefind/pagefind-ui.css" rel="stylesheet">
+<script src="_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', (event) => {
+      new PagefindUI({ element: "#pagefind-search", bundlePath: "_pagefind/" });
+  });
+  var pageTitle = '';
+  if(pageTitle === '404'){
+      window.addEventListener('DOMContentLoaded', (event) => {
+          new PagefindUI({ element: "#page-404-search", bundlePath: "_pagefind/" });
+      });
+  }
+</script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "default"
+  });
+</script>  </head>
+  <body class="d-flex flex-column h-100">
+<!-- nav bar -->
+<nav class="navbar navbar-expand-lg navbar-light rai-nav fixed-top" aria-label="Responsible AI Navigation">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">
+      <img class="rai-mark" src="images/rai-fins.svg" alt="" aria-hidden="true">
+      <img class="rai-wordmark" src="images/rai-wordmark.svg" alt="Responsible AI Initiative">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarADP" aria-controls="navbarADP" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarADP">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="what-we-do.html">What we do</a></li>
+        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="strategy.html">Strategy</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">Best practices</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="best-practices.html">Overview</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="ai-generated-code.html">AI-generated code</a></li>
+            <li><a class="dropdown-item" href="ai-tool-usage.html">AI tool usage</a></li>
+            <li><a class="dropdown-item" href="agents-md.html">AI agents (AGENTS.md)</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="get-involved.html">Get involved</a></li>
+        <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="whats-new.html">What's
+            New</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog/">Blog</a></li>
+        <li class="nav-item dropdown">
+          <a href="javascript:void(0)" class="nav-link dropdown-toggle hidden-xs" role="button" data-bs-toggle="dropdown"><span class="fa-solid fa-magnifying-glass" aria-hidden="true"></span> Search</a>
+          <ul class="search-form dropdown-menu">
+            <li>
+              <div id="pagefind-search" class="input-group" style="width: 100%; padding: 0 5px;"></div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item me-lg-3 my-2 my-lg-0">
+          <a class="rai-support" href="https://apache.org/foundation/initiatives/responsibleai">Support the initiative</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            The ASF
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="https://www.apache.org/">Foundation</a></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/rai-site/">Website repository</a></li>
+            <li><a class="dropdown-item" href="https://lists.apache.org/list.html?general@rai.apache.org">Mailing list archive</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/licenses/">License</a></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/foundation/thanks.html">Thanks</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/security/">Security</a></li>
+            <li><a class="dropdown-item" href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy policy</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>    <main class="flex-shrink-0">
+      <div>
+<!-- page contents -->
+<div id="contents">
+  <div class="bg-white rounded">
+    <div class="mx-auto">
+      <h1>Best practices</h1>
+      <h2>Guidance</h2>
+<p>The pages below share practical community best practices from the Apache Responsible AI initiative on using AI in Apache projects. They are community guidance rather than Foundation policy, and individual Apache projects remain self-governing under the Apache Way. For Foundation legal and licensing baselines on AI-assisted contributions, see the <a href="https://www.apache.org/legal/generative-tooling.html">ASF Generative Tooling Guidance</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ai-generated-code.html">AI-generated code in Apache projects</a></td>
+<td>Guidelines for contributing code generated with AI tools to an Apache project</td>
+</tr>
+<tr>
+<td><a href="ai-tool-usage.html">AI tool usage</a></td>
+<td>Account-holder vendor rules, input confidentiality, indemnity, and operational considerations</td>
+</tr>
+<tr>
+<td><a href="agents-md.html">AI agents and AGENTS.md</a></td>
+<td>Practical guardrails for repository <code>AGENTS.md</code> files</td>
+</tr></tbody></table>
+<h2>Quick checklist for contributors</h2>
+<ol>
+<li>
+<p><strong>Follow your project's disclosure practices.</strong> Check whether the project asks contributors to disclose AI assistance (for example, in pull request descriptions or via optional commit trailers such as <code>Generated-by:</code> or <code>Assisted-by:</code>). Individual PMCs decide what convention, if any, works best for their workflow; <code>Signed-off-by:</code> should remain reserved for humans rather than AI tools.</p>
+</li>
+<li>
+<p><strong>Check the tool's terms of use.</strong> Confirm that the terms governing your exact tool, tier, and feature place no restrictions on the output inconsistent with the Open Source Definition and grant you sufficient rights to contribute the output under the Apache License 2.0. See the <a href="https://www.apache.org/legal/generative-tooling.html#checking-tool-terms">ASF Generative Tooling Guidance</a> and <a href="ai-tool-usage.html">AI tool usage</a>.</p>
+</li>
+<li>
+<p><strong>Check for third-party material.</strong> Ensure the output either includes no third-party copyrighted material or only includes material under an Apache-2.0-compatible license with proper attribution. See <a href="ai-generated-code.html">AI-generated code in Apache projects</a>.</p>
+</li>
+<li>
+<p><strong>Do not rely on non-copyrightability alone.</strong> Under US law, only natural persons can be authors, so purely AI-generated material may not receive copyright protection. Because copyrightability of AI output remains unsettled across jurisdictions, meeting the tool-terms and third-party material conditions in the <a href="https://www.apache.org/legal/generative-tooling.html">ASF Generative Tooling Guidance</a> is the sounder basis for contributing.</p>
+</li>
+<li>
+<p><strong>Maintain human oversight and editorial control.</strong> You are responsible for what you commit. Review AI-generated code, understand it, and be able to explain what it does. For projects using coding agents, see <a href="agents-md.html">AI agents and AGENTS.md</a>.</p>
+</li>
+<li>
+<p><strong>Review or label public AI-generated text.</strong> When publishing AI-generated text publicly (such as project announcements, blog posts, release notes, or website content), have a human review and take responsibility for it before publication, or label it clearly as AI-generated. See the <a href="https://www.apache.org/legal/generative-tooling.html">ASF Generative Tooling Guidance</a>.</p>
+</li>
+</ol>
+<h2>Related</h2>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.apache.org/legal/generative-tooling.html">ASF Generative Tooling Guidance</a></td>
+<td>Authoritative ASF legal guidance on AI-generated contributions</td>
+</tr>
+<tr>
+<td><a href="faq.html">FAQ</a></td>
+<td>Common questions about the Responsible AI initiative</td>
+</tr>
+<tr>
+<td><a href="what-we-do.html">What we do</a></td>
+<td>Our activities and guiding principles</td>
+</tr>
+<tr>
+<td><a href="get-involved.html">Get involved</a></td>
+<td>Join the discussion and contribute</td>
+</tr></tbody></table>
+
+    </div>
+  </div>
+</div>    <!-- footer -->
+    <footer class="rai-footer">
+      <div class="rai-footer-inner">
+        <div>
+          <h4>Initiative</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="what-we-do.html">What we do</a></li>
+            <li><a href="best-practices.html">Best practices</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="blog/">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Participate</h4>
+          <ul>
+            <li><a href="get-involved.html">Get involved</a></li>
+            <li><a href="https://lists.apache.org/list.html?general@rai.apache.org">Mailing list</a></li>
+            <li><a href="https://infra.apache.org/slack.html">ASF Slack</a></li>
+            <li><a href="https://github.com/apache/rai-site">Source repository</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="https://apache.org/foundation/initiatives/responsibleai">Support the initiative</a></li>
+            <li><a href="https://news.apache.org/foundation/entry/the-apache-software-foundation-launches-10m-responsible-ai-initiative-with-initial-1-75m-donation">Announcement</a></li>
+            <li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Foundation</h4>
+          <ul>
+            <li><a href="https://www.apache.org/">apache.org</a></li>
+            <li><a href="https://www.apache.org/licenses/">License</a></li>
+            <li><a href="https://www.apache.org/security/">Security</a></li>
+            <li><a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rai-legal">
+        Copyright 2026, <a href="https://www.apache.org/">The Apache Software Foundation</a>, licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.<br>
+        Apache&reg; and the Apache logo are trademarks or registered trademarks of The Apache Software Foundation.
+      </div>
+    </footer>      </div>
+    </main>
+    <script src="js/bootstrap.bundle.min.js" integrity="sha384-TYMA+uAx4f43rilxPIhmlqA+Vi+xbyMe+YVR3BcL15NyHLqd+7WYNtyBPdayiOPx"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+      function decodeHtmlEntities(str) {
+        const txt = document.createElement("textarea");
+        txt.innerHTML = str;
+        return txt.value;
+      }
+      document.querySelectorAll("pre > code.language-mermaid").forEach((code, i) => {
+        let decoded = decodeHtmlEntities(code.innerHTML);
+        // Normalize whitespace
+        decoded = decoded.replace(/\t/g, "    ");
+        decoded = decoded.replace(/^\s*\n/, "").replace(/\n\s*$/, "");
+        const div = document.createElement("div");
+        div.className = "mermaid";
+        div.textContent = decoded;
+        code.parentElement.replaceWith(div);
+        console.log(`=== Mermaid block ${i} ===`);
+        console.log(decoded);
+      });
+      // Mermaid v10+ runs asynchronously
+      mermaid.run({ querySelector: ".mermaid" })
+        .catch(err => {
+          console.error("Mermaid rendering failed:", err);
+        });
+      });
+    </script>
+    <script>hljs.highlightAll();</script>  </body>
+</html>

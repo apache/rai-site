@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Apache Responsible AI - blog</title><link href="https://rai.apache.org/" rel="alternate"></link><link href="https://rai.apache.org/feeds/blog.atom.xml" rel="self"></link><id>https://rai.apache.org/</id><updated>2026-12-09T00:00:00+00:00</updated><subtitle></subtitle><entry><title>Apache LLMAO: metered access to LLMs for ASF projects</title><link href="https://rai.apache.org/blog/llmao-metered-access-to-llms.html" rel="alternate"></link><published>2026-12-09T00:00:00+00:00</published><updated>2026-12-09T00:00:00+00:00</updated><author><name></name></author><id>tag:rai.apache.org,2026-12-09:/blog/llmao-metered-access-to-llms.html</id><summary type="html">Why the ASF built llm.apache.org, a metered gateway that gives every committer Foundation-backed access to LLM inference, and the requirements and build-or-borrow choices that shaped it.</summary><content type="html">&lt;h2&gt;Where LLMAO came from&lt;/h2&gt;
+&lt;p&gt;It's no secret that the ASF was &lt;a href="https://redmonk.com/kholterhoff/2026/02/26/generative-ai-policy-landscape-in-open-source/"&gt;among the earliest open source foundations with a policy on generative AI-assisted contributions&lt;/a&gt; to our codebases. It has been in our thinking for a long while.&lt;/p&gt;
+&lt;p&gt;Sometime in the Spring of 2026 it stopped being a question of whether coding assistants belonged in an open source workflow. Committers were already using them. Pull requests arrived with a Claude Code or Codex session behind them. People were running Pi against a local model to draft tests. The toothpaste was out of the tube ... nobody was getting it back in.&lt;/p&gt;
+&lt;p&gt;What nagged at me was a much more boring question, the kind that Foundations exist to answer: who pays for the tokens?&lt;/p&gt;
+&lt;p&gt;The ASF's mission is to produce software for the public good, at no cost to those using it. We've been singularly successful at that for 25+ years, and we got there by making sure participation never depended on what was in your wallet. If inference is now a routine input to making software, the way compilers and CI minutes are, then that principle has a new line item.&lt;/p&gt;
+&lt;p&gt;The Foundation has roughly 200 project communities and about 10,000 committers (yes, really). A committer in a country where a $200/month subscription is a week's wages shouldn't be at a disadvantage against one who can expense it. A PMC shouldn't have to pass a hat around for API credits.&lt;/p&gt;
+&lt;p&gt;So the question I kept putting into email threads and Slack channels was: given that inference tokens are now part of making software, how does the Foundation provide them to its communities and committers?&lt;/p&gt;
+&lt;p&gt;LLMAO is the answer we built. The name is just the address, llm.apache.org, run together. This post is about how we got there, not how to use it. (the how-to lives at &lt;a href="https://llm.apache.org/help"&gt;llm.apache.org/help&lt;/a&gt;)&lt;/p&gt;
+&lt;h2&gt;What the question actually demands&lt;/h2&gt;
+&lt;p&gt;Say it out loud, and the question unpacks into a handful of requirements. None of them are negotiable for us.&lt;/p&gt;
+&lt;p&gt;It has to use Apache identity. Every committer already has an ASF account, LDAP groups, and project memberships that the Foundation governs. Anything we built had to sign people in with that, not issue a second set of logins. OAuth against the ASF identity service was the only acceptable front door.&lt;/p&gt;
+&lt;p&gt;Usage has to be attributed. Not for surveillance, but because the Foundation is spending money, or donated credits, or rented GPU hours, on behalf of projects. The Board and the Treasurer need to know what went where. A PMC needs to know whether its allowance is going to the project's work. So every request carries a key that says who and which project, and spend is recorded against it.&lt;/p&gt;
+&lt;p&gt;It has to be limited, from day one. The Tragedy of the Commons isn't a metaphor here. It is what happens to any shared resource the week after it goes live without limits. A token allowance per project and rate limits per key were an early goal, not a hardening step we promised ourselves for later.&lt;/p&gt;
+&lt;p&gt;It has to speak the dialect the tools already speak. The coding assistants talk OpenAI-compatible HTTP, and increasingly Anthropic's Messages API. If we made committers install a special client, we'd have failed before we started.&lt;/p&gt;
+&lt;p&gt;It can't be tied to one model or one vendor. The thing committers point their tools at has to stay put while what sits behind it changes.&lt;/p&gt;
+&lt;h2&gt;Donated tokens are not a plan&lt;/h2&gt;
+&lt;p&gt;That last requirement had a corollary we recognized very early. Sponsors were generous with donated credits (and we are grateful), but you can't build a service for 10,000 people on a gift that can end at a quarter's notice. Donated tokens would be welcome as overflow, and as a way to offer frontier models ... they couldn't be what the service stood on.&lt;/p&gt;
+&lt;p&gt;There was a second reason, and it mattered just as much. A great deal of what happens at Apache is private by design: PMC lists, security reports, the Board's own discussions. Committers were going to ask models about that material whether we liked it or not, and we didn't want it shipped off to a commercial provider's servers. Keeping inference on machines we rent and control was the only way to say, honestly, that a question about an embargoed vulnerability stays inside the Foundation.&lt;/p&gt;
+&lt;p&gt;So we went to the Board for a budget to self-host open-weight models on rented GPUs. That decision shaped everything after it. The system had to know about machines, not just API keys: renting them, telling a fresh one what model to run, noticing when it came up or fell over, and keeping the roster of what was serving in step with what the router believed. Capacity planning became a real question with a dollar sign on it, and we needed data to answer it.&lt;/p&gt;
+&lt;p&gt;It also meant we got to choose what to serve. Open-weight models differ a lot in what they're good at, and a project writing Rust has different needs from one answering mailing-list questions. So the catalog offers a range, people and communities pick, and we're building the tooling to see how each model actually performs on our traffic and recommend one.&lt;/p&gt;
+&lt;p&gt;We can put a new open-weight model in front of committers in about the time it takes to rent a GPU. A recipe goes into the catalog, a machine is rented, and when the model is serving, it appears for anyone with a key. When a model turns out to be a dud, it goes away just as fast. New releases become experiments rather than procurements. No amount of donated commercial access would've given us that.&lt;/p&gt;
+&lt;h2&gt;Build or borrow&lt;/h2&gt;
+&lt;p&gt;Borrow. The ASF is a software foundation, and the temptation to build all of this ourselves was real. It would've been a mistake. Our tooling team is small, and every hour spent reinventing a key store or a rate limiter is an hour not spent on the parts that are actually specific to Apache.&lt;/p&gt;
+&lt;p&gt;So the decision rule was simple: use free and open source software wherever it already does the job, and write only the Apache-shaped piece ourselves.&lt;/p&gt;
+&lt;p&gt;That led to &lt;a href="https://github.com/BerriAI/litellm"&gt;LiteLLM&lt;/a&gt;. It's open source, it fronts dozens of model providers behind one OpenAI-compatible API, and in what it calls "proxy mode" it does the things we needed: keys, teams with allowances, rate limits, spend logging, routing, and hooks for our own logic.&lt;/p&gt;
+&lt;p&gt;LiteLLM calls that a proxy. I've never liked the word for this. To the person using it, it is simply the place you send your requests. I think of it as a router: the request comes in with a key, and it decides where it goes, and whether it should go at all.&lt;/p&gt;
+&lt;p&gt;LiteLLM keeps its state in Postgres, so Postgres it was. We didn't want to be clever about databases either.&lt;/p&gt;
+&lt;p&gt;That left the piece nobody was going to write for us: the thing that knows what an Apache project is, what a committer is, which PMC someone sits on, and how any of that maps onto LiteLLM's notion of teams and keys. We call that the "portal", and internally we talk about it as the "seam". It's where the Foundation's view of the world meets the router's, and where users and admins get pages that make sense to them instead of raw LiteLLM administration.&lt;/p&gt;
+&lt;p&gt;The portal signs you in with your ASF account, knows your projects from LDAP, lets you mint and revoke keys, and shows which models are available and how they're hosted. Admins get a view of the machines, the allowances, and the capacity. It never carries a prompt. Your tool talks to the router; the portal only arranges things so that it works.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="The LLMAO portal at llm.apache.org" src="../images/llmao-portal.png"/&gt;&lt;/p&gt;
+&lt;h2&gt;Why it matters&lt;/h2&gt;
+&lt;p&gt;The thing I care about most isn't the software. It's that a committer on any Apache project can sign in once, get a key, point their editor at it, and have the Foundation stand behind the inference ... the same way the Foundation stands behind their repository and their mailing list. Nobody should have to ask permission, or pull out a credit card, to participate fully in the way software is now made.&lt;/p&gt;
+&lt;p&gt;That's the mission, applied to a new kind of cost. LLMAO is just the first answer. ... and not only for Apache. A few other open source foundations have already asked about running it for their communities, and we're talking. Join us!&lt;/p&gt;
+&lt;p&gt;LLMAO is available to all ASF committers. Get started at &lt;a href="https://llm.apache.org/"&gt;llm.apache.org&lt;/a&gt;.&lt;/p&gt;
+</content><category term="blog"></category></entry><entry><title>Apache SpamAssassin hardening via Open Source AI program</title><link href="https://rai.apache.org/blog/apache-spamassasin-ai-open-source.html" rel="alternate"></link><published>2026-12-03T00:00:00+00:00</published><updated>2026-12-03T00:00:00+00:00</updated><author><name></name></author><id>tag:rai.apache.org,2026-12-03:/blog/apache-spamassasin-ai-open-source.html</id><summary type="html">Apache SpamAssassin leverages AI Open Source ecosystem support program to harden its v4.0.3 release in record time.</summary><content type="html">&lt;p&gt;One of the ASF Responsible AI Initiative&amp;rsquo;s areas of oversight is to provide access to AI models and tooling. We&amp;rsquo;re pleased to be working closely with &lt;a href="https://www.anthropic.com/"&gt;Anthropic&lt;/a&gt; to enable 10,000+ ASF Committers advance 200+ Apache Project codebases through access to the Claude for Open Source program.&lt;/p&gt;
+&lt;p&gt;The benefits are tangible and substantive, helping ASF Projects accelerate development, improve security, and add value to their downstream users.&lt;/p&gt;
+&lt;p&gt;We were pleased to receive the following message from Sidney Markowitz, former VP and current Project Management Committee (PMC) member of &lt;a href="https://spamassassin.apache.org/"&gt;Apache SpamAssassin&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;I just wanted to give you an update on the awesome result that this
+Claude access has resulted in the past six weeks since it arrived.&lt;/p&gt;
+&lt;p&gt;SpamAssassin 4.0.3 is about to have what I expect to be its final
+release candidate today. For the first time ever, the test matrix on
+CPAN is all green, because I was able to track down every stubborn
+intermittent test failure that was never worth it before. I used Claude
+Opus 5.5 for a security sweep, then 3 weeks later a second sweep when
+Mythos 5.2 became available, that has resulted in 57 CVEs pending right
+now, all of them closed in 4.0.3, and another bunch of security
+hardening fixes that didn&amp;rsquo;t rise to the level of CVE. A total of about
+157 bugs closed for the 4.0.3 release since I got the Claude account six
+weeks ago. A sweep of our decades accumulation of unresolved issues that
+looks like it will allow me to close most of them quickly once the 4.0.3
+release is out.&lt;/p&gt;
+&lt;p&gt;I&amp;rsquo;m blown away with how effective this has been.&lt;/p&gt;
+&lt;p&gt;Thanks so much!&lt;/p&gt;
+&lt;/blockquote&gt;
+</content><category term="blog"></category></entry><entry><title>Tiny model, full provenance — where Apache Sourcelume is, and where it is heading</title><link href="https://rai.apache.org/blog/tiny-model-full-provenance.html" rel="alternate"></link><published>2026-10-27T00:00:00+00:00</published><updated>2026-10-27T00:00:00+00:00</updated><author><name></name></author><id>tag:rai.apache.org,2026-10-27:/blog/tiny-model-full-provenance.html</id><summary type="html">Apache Sourcelume now records provenance for models as well as datasets, and a sample project trains a tiny model that writes its own training provenance record as part of the run.</summary><content type="html">&lt;p&gt;Ask anyone who ships a language model a simple question: which data was this trained on, and what license comes with it? The honest answer today is a shrug with a bibliography. Training corpora are assembled from dozens or hundreds of sources, licensing information is missing, wrong, or unverifiable &amp;mdash; a 2024 audit found license-omission rates above 70% across popular dataset-hosting sites &amp;mdash; and what a producer does publish is usually a claim you have to take on faith: a paragraph in a paper, a model card, a PDF. Nothing you can check.&lt;/p&gt;
+&lt;h2&gt;What Sourcelume is&lt;/h2&gt;
+&lt;p&gt;That is the gap &lt;a href="https://sourcelume.apache.org/"&gt;Apache Sourcelume&lt;/a&gt; is built for. It is not a certification authority and it does not decide whether anyone's licensing claims are true. It is plumbing: a versioned, JSON-LD metadata specification for dataset origin, custody chain, and licensing; a reference registry built on Apache Atlas that stores and serves those records through plain REST APIs; and tooling that turns "documenting your data" from a favor into a build step. The point is narrower and more radical than a licensing database: when a claim is published as a record, in a shared shape, at a stable identifier, then others can finally check it &amp;mdash; resolve it, compare it, count it &amp;mdash; instead of trusting it.&lt;/p&gt;
+&lt;h2&gt;Datasets, and then models&lt;/h2&gt;
+&lt;p&gt;The dataset side of this is already real. The spec's &lt;code&gt;ProvenanceRecord&lt;/code&gt; has been exercised against a public example we could find: the &lt;a href="https://huggingface.co/danish-foundation-models/DFM-Mimir"&gt;DFM M&amp;iacute;mir training corpus&lt;/a&gt;. We verified dataset by dataset, straight from the report's own tables. But records about datasets were only ever half of the question.&lt;/p&gt;
+&lt;p&gt;On the model side, the situation is inverted: model producers know exactly what they trained on, but there has been no neutral place to say it. When a downstream consumer recently asked whether they could fetch structured provenance for a model &amp;mdash; machine-readable, not prose &amp;mdash; the piece that would answer them did not exist. The mental model that emerged in the discussion was an SBOM for models: software bills of materials let a shipped artifact declare its ingredients; a model should be able to do the same for its training data, with the producer attesting to the list. So Sourcelume grew a second record type: the &lt;code&gt;TrainingProvenanceRecord&lt;/code&gt;. A model producer publishes it; it references dataset records by their canonical identifiers, with token counts and shares; it can say &lt;code&gt;disclosure: complete&lt;/code&gt;, &lt;code&gt;partial&lt;/code&gt;, or honestly &lt;code&gt;undisclosed&lt;/code&gt;, because an honest "we don't disclose" is also information worth publishing.&lt;/p&gt;
+&lt;h2&gt;A record you can watch being born&lt;/h2&gt;
+&lt;p&gt;Which brings us to the demo, because a record type is only as real as a record you can watch being born. The &lt;a href="https://github.com/apache/sourcelume-sample"&gt;&lt;code&gt;apache/sourcelume-sample&lt;/code&gt;&lt;/a&gt; repository trains a character-level language model of 71,891 parameters, on a corpus every reader knows is public domain: &lt;em&gt;Alice's Adventures in Wonderland&lt;/em&gt;, Project Gutenberg ebook #11, 1865. Then, in the same run, the trainer writes the model's provenance record: a &lt;code&gt;TrainingProvenanceRecord&lt;/code&gt; pointing at the dataset record by its canonical IRI, with the &lt;em&gt;actual&lt;/em&gt; numbers from the run &amp;mdash; tokens, share, loss, timestamp.&lt;/p&gt;
+&lt;p&gt;This is where the sober result lands. Not a claim restated in a PDF paper &amp;mdash; the run's own tokens, shares, and loss now sit in Sourcelume, written by the trainer that produced them. And as the sample shows, the whole thing drops straight into existing build tooling. Nothing is reconstructed by hand after the fact: the record is written where the data is already being used, in the same pipeline that trains the model.&lt;/p&gt;
+&lt;p&gt;Our sample code lives at &lt;a href="https://github.com/apache/sourcelume-sample"&gt;github.com/apache/sourcelume-sample&lt;/a&gt; for those who would like to dive in.&lt;/p&gt;
+&lt;h2&gt;What it does not do yet&lt;/h2&gt;
+&lt;p&gt;As it stands today, Sourcelume can show the data that was deposited in it. What it does not do yet &amp;mdash; and where community discussion still needs to happen &amp;mdash; is verify that any of it is true. Today, Sourcelume's job is exactly this: information can be filed and fetched back by machines. Our community is working towards its initial release goals, with attestation features becoming our next target.&lt;/p&gt;
+&lt;h2&gt;Getting involved&lt;/h2&gt;
+&lt;p&gt;Sourcelume is an open project, and there is room to help shape what comes next. Whether you're interested in provenance metadata, dataset licensing, model training, API design, or responsible AI more broadly, we welcome people who want to help build and test the specification, contribute to the reference implementation, improve the examples and documentation, or participate in discussions about how provenance claims should be represented and eventually verified.&lt;/p&gt;
+&lt;p&gt;If this work interests you, join the Apache Sourcelume community. Explore the code and examples, try the sample training pipeline, share your feedback, or get involved in the discussions around the project's next milestones. The goal is not just to make provenance machine-readable, but to build an open, community-driven infrastructure that makes it easier to understand where datasets and models come from &amp;mdash; and what we can actually verify about them.&lt;/p&gt;
+&lt;p&gt;Apache Sourcelume is an ASF Top-level Project. For more information, visit &lt;a href="https://sourcelume.apache.org/"&gt;sourcelume.apache.org&lt;/a&gt;.&lt;/p&gt;
+&lt;hr/&gt;
+&lt;p&gt;&lt;em&gt;Achim Nierbeck is an ASF Member and a member of the Apache Karaf and Apache Sourcelume PMCs. Jamie Goodyear is an ASF Member and Vice President, Apache Sourcelume.&lt;/em&gt;&lt;/p&gt;
+</content><category term="blog"></category></entry><entry><title>Responsible AI at Community Over Code, Glasgow</title><link href="https://rai.apache.org/blog/responsible-ai-at-community-over-code-glasgow.html" rel="alternate"></link><published>2026-10-21T00:00:00+00:00</published><updated>2026-10-21T00:00:00+00:00</updated><author><name></name></author><id>tag:rai.apache.org,2026-10-21:/blog/responsible-ai-at-community-over-code-glasgow.html</id><summary type="html">The Responsible AI initiative brought two sessions and a hackathon slot to Community Over Code in Glasgow. This included a working session on llm.apache.org and a roundtable on what AI is doing to open source maintainership.</summary><content type="html">&lt;p&gt;Community Over Code ran from 11 to 14 October at the Hilton Glasgow, and the Responsible AI
+(RAI) Initiative was there with two sessions on the Monday and a slot in the hackathon room
+alongside them. This is a short account of what we did, what we heard, and what happens next.&lt;/p&gt;
+&lt;h2&gt;The hackathon: getting people onto llm.apache.org&lt;/h2&gt;
+&lt;p&gt;The RAI hackathon session was built around one practical goal: get committers signed in to
+&lt;a href="https://llm.apache.org"&gt;llm.apache.org&lt;/a&gt; and making their first model call before they left
+the room.&lt;/p&gt;
+&lt;p&gt;LLMAO is the Foundation's LLM gateway. It exists because the alternative of every project
+signing up for its own provider account and holding its own keys, scales badly and leaves the
+Foundation with no way to see what is being spent, on whose behalf, or against which model.
+The gateway gives the ASF a single sanctioned path to inference: you authenticate with your
+Apache identity, you get a credential scoped to a project, and the usage is attributed to that
+project and to you. Projects do not need their own vendor relationship to get useful work
+done, and the Foundation can answer for the cost and the policy in one place.&lt;/p&gt;
+&lt;p&gt;For anyone who did not make it to Glasgow, the sign-up path is the same one we walked through
+in the room, and the gateway is OpenAI-compatible. In most cases pointing an existing client
+at a new base URL and key is the whole integration.&lt;/p&gt;
+&lt;p&gt;The hackathon ran Monday through Wednesday in the Wee Dram Room, with projects claiming
+half-day slots across the three days. Responsible AI shared the schedule with ASF Tooling,
+Apache Magpie, Apache Sourcelume, Apache Search and a long list of others. See the
+&lt;a href="https://events.apache.org/events/2026/community-over-code/hackathon.html"&gt;hackathon page&lt;/a&gt;
+for how the time was carved up.&lt;/p&gt;
+&lt;h2&gt;The Roundtable: What AI is Doing to Maintainership&lt;/h2&gt;
+&lt;p&gt;The Responsible AI Roundtable put six people on a panel &amp;mdash; David Fisher, Holden Karau, Andrew
+Musselman, Jarek Potiuk, Tim Storer, and Jeff Genender, VP RAI &amp;mdash; and opened the floor.&lt;/p&gt;
+&lt;p&gt;The questions on the table were the uncomfortable ones rather than the promotional ones:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;How do you attract and keep committers when automated shortcuts are available for the work
+that used to be how people earned their way in?&lt;/li&gt;
+&lt;li&gt;What does meritocracy mean under the Apache Way when a contribution's provenance is harder
+to read than it used to be?&lt;/li&gt;
+&lt;li&gt;How do you re-engage maintainers staring down a large legacy refactor that a model could
+attempt but not be accountable for?&lt;/li&gt;
+&lt;li&gt;What do projects do about the rising volume of automated vulnerability reports and
+low-quality submissions, which cost real maintainer attention whether or not they are valid?&lt;/li&gt;
+&lt;li&gt;Underneath all of it: What is the risk to open source innovation if the answer to each of
+these is handled badly?&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;There was lively discussion, with perspectives covering the individual maintainer, project
+committee manager, tooling and platform owners, and a welcome academic view. Thought-provoking
+questions from the audience included how to include and mentor junior engineers in an
+environment where everyone has a "head start" already with their tools, what the shape of
+contributions will take in the future, how incentives will change over time, and what
+motivates software engineers at their core.&lt;/p&gt;
+&lt;h2&gt;Where the platform actually is&lt;/h2&gt;
+&lt;p&gt;The sessions were grounded in work that already exists rather than a roadmap, so it is worth
+saying plainly what runs today and what does not.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;LLMAO&lt;/strong&gt; is the gateway described above: metered, attributed model access for Apache
+projects, at &lt;a href="https://llm.apache.org"&gt;llm.apache.org&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Gofannon&lt;/strong&gt; is an agent workbench for the Foundation, based on the project of the same name
+that originated at the AI Alliance. It is where agents get built and run, so that a project
+can get useful work done without standing up its own infrastructure.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Memory&lt;/strong&gt; is the newest piece, and the least built. The problem it addresses is that agents
+start every run empty: a scan run this month has no idea what last month's scan found or what
+the project already fixed. Memory gives agents somewhere to write down what is worth keeping
+and somewhere to read what an earlier run learned, with provenance attached so a human can see
+where a claim came from. It is being built at pilot scope, on the services the platform
+already runs.&lt;/p&gt;
+&lt;p&gt;Alongside the platform, Foundation-scale security scanning has continued. A recent pass
+covered 230 repositories across 75 project management committees in three days. The results of
+that work are what the memory pilot is being tested against first.&lt;/p&gt;
+&lt;p&gt;Two adjacent projects came up repeatedly in the hallway track as well:
+&lt;a href="../projects.html"&gt;Apache Magpie&lt;/a&gt;, agent-assisted infrastructure for maintaining open source
+repositories, and &lt;a href="../projects.html"&gt;Apache Sourcelume&lt;/a&gt;, instrumentation for tracking the
+provenance of AI training data.&lt;/p&gt;
+&lt;h2&gt;Coming up: FeatherCast&lt;/h2&gt;
+&lt;p&gt;We recorded with &lt;a href="https://feathercast.apache.org/"&gt;FeatherCast&lt;/a&gt;, the ASF's podcast, while we
+were in Glasgow. The episode is not out yet; we will link it here and on
+&lt;a href="../whats-new.html"&gt;What's New&lt;/a&gt; when it lands.&lt;/p&gt;
+&lt;h2&gt;Getting involved&lt;/h2&gt;
+&lt;p&gt;The initiative does its work in public and the easiest way in is to show up on the list.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Mailing list: &lt;a href="https://lists.apache.org/list.html?general@rai.apache.org"&gt;general@rai.apache.org&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;ASF Slack: &lt;code&gt;#rai-discuss&lt;/code&gt; (ASF Member-only)&lt;/li&gt;
+&lt;li&gt;The gateway: &lt;a href="https://llm.apache.org"&gt;llm.apache.org&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;More ways in: &lt;a href="../get-involved.html"&gt;Get involved&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content><category term="blog"></category></entry></feed>
