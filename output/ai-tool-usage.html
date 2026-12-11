@@ -1,0 +1,271 @@
+<!doctype html>
+<html class="no-js" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI tool usage - Apache Responsible AI</title>
+<link rel="icon" href="images/rai-fins.svg" type="image/svg+xml">
+<link rel="shortcut icon" href="https://apache.org/favicons/favicon.ico">
+<meta name="description" content="The Apache Software Foundation Responsible AI initiative">
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/fontawesome.all.min.css" rel="stylesheet">
+<link href="css/headerlink.css" rel="stylesheet">
+<link href="css/app.css" rel="stylesheet">
+<link href="highlight/github.min.css" rel="stylesheet">
+<script src="highlight/highlight.min.js"></script>
+<script src="js/mermaid.min.js"></script>
+<!-- pagefind search -->
+<link href="_pagefind/pagefind-ui.css" rel="stylesheet">
+<script src="_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', (event) => {
+      new PagefindUI({ element: "#pagefind-search", bundlePath: "_pagefind/" });
+  });
+  var pageTitle = '';
+  if(pageTitle === '404'){
+      window.addEventListener('DOMContentLoaded', (event) => {
+          new PagefindUI({ element: "#page-404-search", bundlePath: "_pagefind/" });
+      });
+  }
+</script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "default"
+  });
+</script>  </head>
+  <body class="d-flex flex-column h-100">
+<!-- nav bar -->
+<nav class="navbar navbar-expand-lg navbar-light rai-nav fixed-top" aria-label="Responsible AI Navigation">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">
+      <img class="rai-mark" src="images/rai-fins.svg" alt="" aria-hidden="true">
+      <img class="rai-wordmark" src="images/rai-wordmark.svg" alt="Responsible AI Initiative">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarADP" aria-controls="navbarADP" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarADP">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="what-we-do.html">What we do</a></li>
+        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="strategy.html">Strategy</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">Best practices</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="best-practices.html">Overview</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="ai-generated-code.html">AI-generated code</a></li>
+            <li><a class="dropdown-item" href="ai-tool-usage.html">AI tool usage</a></li>
+            <li><a class="dropdown-item" href="agents-md.html">AI agents (AGENTS.md)</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="get-involved.html">Get involved</a></li>
+        <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="whats-new.html">What's
+            New</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog/">Blog</a></li>
+        <li class="nav-item dropdown">
+          <a href="javascript:void(0)" class="nav-link dropdown-toggle hidden-xs" role="button" data-bs-toggle="dropdown"><span class="fa-solid fa-magnifying-glass" aria-hidden="true"></span> Search</a>
+          <ul class="search-form dropdown-menu">
+            <li>
+              <div id="pagefind-search" class="input-group" style="width: 100%; padding: 0 5px;"></div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item me-lg-3 my-2 my-lg-0">
+          <a class="rai-support" href="https://apache.org/foundation/initiatives/responsibleai">Support the initiative</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            The ASF
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="https://www.apache.org/">Foundation</a></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/rai-site/">Website repository</a></li>
+            <li><a class="dropdown-item" href="https://lists.apache.org/list.html?general@rai.apache.org">Mailing list archive</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/licenses/">License</a></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/foundation/thanks.html">Thanks</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/security/">Security</a></li>
+            <li><a class="dropdown-item" href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy policy</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>    <main class="flex-shrink-0">
+      <div>
+<!-- page contents -->
+<div id="contents">
+  <div class="bg-white rounded">
+    <div class="mx-auto">
+      <h1>AI tool usage</h1>
+      <h2>What this page is (and is not)</h2>
+<p>This page covers practical <strong>AI tool usage considerations</strong>: conditions a vendor places on the <em>person using the tool</em> (the account holder), along with confidentiality, indemnity, and external-policy considerations around using an AI service. Those conditions can include acceptable-use rules, compete clauses, data retention or model training on prompts, rate limits, account termination, and vendor indemnity terms.</p>
+<p>This page is <strong>not</strong> ASF legal policy on whether generated output can be contributed under the Apache License 2.0. That question is governed by the <a href="https://www.apache.org/legal/generative-tooling.html">ASF Generative Tooling Guidance</a>, which asks whether a tool's terms restrict <strong>output</strong> in ways inconsistent with the Open Source Definition or prevent you from licensing the contribution under Apache-2.0. Account-level usage rules bind the contributor's account or workflow; they do not travel with the output into an Apache release.</p>
+<p>Keep the two questions separate:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Who it binds</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can this output be contributed and released under ALv2?</td>
+<td>The contribution / the release</td>
+<td><a href="https://www.apache.org/legal/generative-tooling.html">ASF Generative Tooling Guidance</a></td>
+</tr>
+<tr>
+<td>Can <em>I</em> use this vendor for <em>this</em> work safely without violating my account terms, confidentiality, or rules?</td>
+<td>The account holder / contributor</td>
+<td>This page (RAI best practices)</td>
+</tr></tbody></table>
+<p>A vendor shutting off someone's login does not change the license of <code>httpd</code>, Spark, or any other Apache tree. Downstream users of an ALv2 release do not inherit the contributor's vendor acceptable-use policy (AUP).</p>
+<h2>Why this is a RAI topic</h2>
+<p>Vendor catalogs and acceptable-use policies change frequently without changing the license of any Apache artifact. RAI can maintain living operational guidance on choosing and using AI tools safely without turning every vendor policy update into a Foundation-wide legal reclassification.</p>
+<p>Individual projects remain self-governing. Nothing here vetoes a commit or replaces PMC review.</p>
+<h2>Three kinds of work (vendor compete clauses)</h2>
+<p>When you pick an assistant, look at what you are building, not only at the tool's marketing page.</p>
+<h3>1. Ordinary Apache software</h3>
+<p>Most ASF work is libraries, servers, formats, data systems, build tools, and the like. Using an AI coding assistant on that work is ordinary tool use, in the same family as an IDE or a compiler. A vendor "do not compete with us" clause does not turn that output into a restricted artifact, and it does not reach through ALv2 to later users of the release.</p>
+<p>Examples: Spark, HTTP Server, Kafka, Flink (the engine, not an agent-product overlay), Tomcat, Maven.</p>
+<h3>2. Work in a vendor's product lane</h3>
+<p>Some vendors forbid using their <em>service or outputs</em> to develop (or help anyone develop) machine-learning models or products that compete with them, directly or indirectly. That rule binds the account holder.</p>
+<p>If the Apache project you are touching is itself a general assistant, a coding-agent workspace, a hosted chatbot, or another product that a reasonable reader would put in that vendor's current catalog, <strong>do not use that vendor as the assistant for that work.</strong> Use a different model or write the change by hand.</p>
+<p>For an account-only vendor rule, this is a "pick another tool" problem rather than a licensing defect in the tree: the contributor should not generate patches with a vendor they would be competing with. If a vendor's terms restrict the generated output itself rather than only account use, raise it on <code>legal-discuss@apache.org</code>.</p>
+<p>Examples that <em>may</em> sit in this bucket, depending on the vendor's current catalog: incubating agent workspaces, general-purpose coding agents, hosted ASF-operated assistants. A harness that <em>calls</em> many vendors, including the one in question, is usually the opposite of competing with that vendor.</p>
+<h3>3. Training, distillation, and synthetic corpora</h3>
+<p>Using a vendor's outputs as training data, preference data, or distillation targets for another model is restricted by almost every frontier vendor's terms. Do not do that with vendor outputs unless that vendor's terms clearly allow it. This is independent of cases 1 and 2.</p>
+<h2>What a compete-style AUP does <em>not</em> do</h2>
+<ul>
+<li>It does not place a field-of-use restriction on software that later ships under ALv2.</li>
+<li>It does not mean "someone could use this Apache release to compete, therefore the original assistant use was a breach." Third parties have always been free to take Apache software and compete with anyone. That is the license.</li>
+<li>It does not oblige downstream recipients to hold an account with the vendor, accept the vendor's terms, or refrain from competing.</li>
+<li>It does not change because the vendor later acquires an unrelated company or launches an unrelated product. If the <em>project you are editing today</em> is not in their lane today, case 1 still applies.</li>
+</ul>
+<p>"Indirectly" and "assist anyone" in vendor AUPs are read here as the act of using <em>that service</em> to help build a competing product. Publishing ordinary ALv2 software is not that act.</p>
+<h2>Other operational risks to watch for</h2>
+<p>Beyond compete clauses, a vendor's terms and your own environment raise practical considerations that are separate from whether output can be licensed under ALv2:</p>
+<h3>Input confidentiality and training on prompts</h3>
+<p>Many hosted AI services use your prompts, uploaded files, and generated responses to train or improve their models, especially on free tiers, and some allow human reviewers to inspect them. Paid and enterprise tiers often provide stronger commitments or opt-out controls, but you need to verify what applies to your login.</p>
+<p>Treat anything you paste into a hosted AI service as potentially retained and read. Do not paste credentials or embargoed security reports into third-party hosted tools, and do not paste private mailing-list discussions, personal data, or other non-public ASF material unless sharing it is authorized and the service's retention and training terms for your plan are appropriate.</p>
+<p>This is a confidentiality question, not an output-licensing one: a service that trains on prompts can still have unrestricted output terms, and a service that does not train on prompts can still restrict output.</p>
+<h3>Indemnity is not a licensing clearance</h3>
+<p>Some vendors offer IP indemnity to paying customers for claims arising from generated output, usually limited to specific paid tiers or covered features and conditional on using vendor mitigations. Free tiers are commonly excluded.</p>
+<p>Vendor indemnity is a commercial benefit for the customer, not a clearance for ASF contributions. A tool with no indemnity can have acceptable output terms, and an indemnified tool can still restrict its output or reproduce third-party code.</p>
+<h3>External rules outside the tool's terms</h3>
+<p>Contributors may be restricted from using a specific tool for reasons completely outside the vendor's terms: employer policies, institutional security reviews, data-residency or privacy rules, or export-control and sanctions laws. Those obligations bind the contributor personally even when the tool's output terms are otherwise compatible with Apache-2.0.</p>
+<h2>Practical advice for contributors</h2>
+<ol>
+<li><strong>Read the terms that govern your own login.</strong> Consumer, free, API, and enterprise tiers often differ, and vendor terms change frequently. Check the terms that apply to the exact tier, model, and features you actually use.</li>
+<li><strong>Match the tool to the work.</strong> Case 1: use an assistant whose output terms meet the ASF Generative Tooling Guidance. Case 2: switch vendors or do not use an assistant. Case 3: do not use vendor outputs as training data.</li>
+<li><strong>You still own the commit.</strong> Review the output, verify it is correct, and do not commit what you cannot explain. Follow the project's usual review rules.</li>
+<li><strong>Disclose as the project asks.</strong> See <a href="best-practices.html">Best practices</a>. Optional disclosure notes or trailers (such as <code>Generated-by:</code> or <code>Assisted-by:</code>) document how a patch was made and are not an admission that a vendor's AUP rides with the file.</li>
+<li><strong>Keep secrets and private lists out of prompts.</strong> Sending embargoed security reports or private ASF discussions to a hosted vendor is an operational and confidentiality risk.</li>
+<li><strong>Account loss is personal.</strong> Termination or indemnity clauses in a vendor's terms are risks to the person who accepted them, not defects in the Apache release. If a vendor's account risk is unacceptable to you, use another tool.</li>
+</ol>
+<h2>Practical advice for PMCs</h2>
+<ul>
+<li>Do not treat a contributor's vendor AUP as a third-party license on the source tree.</li>
+<li>If your project sits in case 2 for a named vendor, note it plainly in the project's contributor docs (for example, recommending a different assistant for patches in that repository).</li>
+<li>Keep runtime vendor neutrality (which models the software supports calling) separate from which assistant a committer used to write a patch.</li>
+<li>Point contributors to this page for operational tool-use questions, and to <a href="https://www.apache.org/foundation/mailinglists.html#foundation-legal">legal-discuss@apache.org</a> when there is a genuine question about whether output can be licensed under ALv2.</li>
+</ul>
+<h2>Relationship to ASF Legal guidance</h2>
+<p>The authoritative legal baseline for contributing AI-generated content is the <a href="https://www.apache.org/legal/generative-tooling.html">ASF Generative Tooling Guidance</a> (including <a href="https://www.apache.org/legal/generative-tooling.html#checking-tool-terms">What should I check in a generative AI tool's terms of use?</a>), which focuses on output ownership, restrictions that travel with the output into releases, and third-party material.</p>
+<p>Updates to this page belong on <code>general@rai.apache.org</code>. Questions about whether a given output is contributable under ALv2 belong on <code>legal-discuss@apache.org</code>.</p>
+<h2>Further reading</h2>
+<ul>
+<li><a href="https://www.apache.org/legal/generative-tooling.html">ASF Generative Tooling Guidance</a></li>
+<li><a href="ai-generated-code.html">AI-generated code in Apache projects</a></li>
+<li><a href="agents-md.html">AI agents and AGENTS.md</a></li>
+</ul>
+<p><em>Back to <a href="best-practices.html">Best practices</a>.</em></p>
+
+    </div>
+  </div>
+</div>    <!-- footer -->
+    <footer class="rai-footer">
+      <div class="rai-footer-inner">
+        <div>
+          <h4>Initiative</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="what-we-do.html">What we do</a></li>
+            <li><a href="best-practices.html">Best practices</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="blog/">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Participate</h4>
+          <ul>
+            <li><a href="get-involved.html">Get involved</a></li>
+            <li><a href="https://lists.apache.org/list.html?general@rai.apache.org">Mailing list</a></li>
+            <li><a href="https://infra.apache.org/slack.html">ASF Slack</a></li>
+            <li><a href="https://github.com/apache/rai-site">Source repository</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="https://apache.org/foundation/initiatives/responsibleai">Support the initiative</a></li>
+            <li><a href="https://news.apache.org/foundation/entry/the-apache-software-foundation-launches-10m-responsible-ai-initiative-with-initial-1-75m-donation">Announcement</a></li>
+            <li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Foundation</h4>
+          <ul>
+            <li><a href="https://www.apache.org/">apache.org</a></li>
+            <li><a href="https://www.apache.org/licenses/">License</a></li>
+            <li><a href="https://www.apache.org/security/">Security</a></li>
+            <li><a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rai-legal">
+        Copyright 2026, <a href="https://www.apache.org/">The Apache Software Foundation</a>, licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.<br>
+        Apache&reg; and the Apache logo are trademarks or registered trademarks of The Apache Software Foundation.
+      </div>
+    </footer>      </div>
+    </main>
+    <script src="js/bootstrap.bundle.min.js" integrity="sha384-TYMA+uAx4f43rilxPIhmlqA+Vi+xbyMe+YVR3BcL15NyHLqd+7WYNtyBPdayiOPx"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+      function decodeHtmlEntities(str) {
+        const txt = document.createElement("textarea");
+        txt.innerHTML = str;
+        return txt.value;
+      }
+      document.querySelectorAll("pre > code.language-mermaid").forEach((code, i) => {
+        let decoded = decodeHtmlEntities(code.innerHTML);
+        // Normalize whitespace
+        decoded = decoded.replace(/\t/g, "    ");
+        decoded = decoded.replace(/^\s*\n/, "").replace(/\n\s*$/, "");
+        const div = document.createElement("div");
+        div.className = "mermaid";
+        div.textContent = decoded;
+        code.parentElement.replaceWith(div);
+        console.log(`=== Mermaid block ${i} ===`);
+        console.log(decoded);
+      });
+      // Mermaid v10+ runs asynchronously
+      mermaid.run({ querySelector: ".mermaid" })
+        .catch(err => {
+          console.error("Mermaid rendering failed:", err);
+        });
+      });
+    </script>
+    <script>hljs.highlightAll();</script>  </body>
+</html>

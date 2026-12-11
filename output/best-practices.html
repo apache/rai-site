@@ -58,11 +58,8 @@
             <li><a class="dropdown-item" href="best-practices.html">Overview</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="ai-generated-code.html">AI-generated code</a></li>
-            <li><a class="dropdown-item" href="policy-recommendations.html">Policy recommendations</a></li>
-            <li><a class="dropdown-item" href="tool-use-risk.html">Tool-use risk</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="us-copyright-law.html">US copyright law</a></li>
-            <li><a class="dropdown-item" href="eu-ai-act.html">EU AI Act</a></li>
+            <li><a class="dropdown-item" href="ai-tool-usage.html">AI tool usage</a></li>
+            <li><a class="dropdown-item" href="agents-md.html">AI agents (AGENTS.md)</a></li>
           </ul>
         </li>
         <li class="nav-item"><a class="nav-link" href="get-involved.html">Get involved</a></li>
@@ -90,7 +87,7 @@
           <ul class="dropdown-menu dropdown-menu-end">
             <li><a class="dropdown-item" href="https://www.apache.org/">Foundation</a></li>
             <li><a class="dropdown-item" href="https://github.com/apache/rai-site/">Website repository</a></li>
-            <li><a class="dropdown-item" href="https://lists.apache.org/list.html?discuss@rai.apache.org">Mailing list archive</a></li>
+            <li><a class="dropdown-item" href="https://lists.apache.org/list.html?general@rai.apache.org">Mailing list archive</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="https://www.apache.org/licenses/">License</a></li>
             <li><a class="dropdown-item" href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
@@ -110,12 +107,8 @@
   <div class="bg-white rounded">
     <div class="mx-auto">
       <h1>Best practices</h1>
-      <h2>DRAFT DOCUMENT</h2>
-<p><strong>This document is an UNOFFICIAL DRAFT and should not be considered official
-policy.  Substantial changes may be made before being published as an official
-policy.  Direct any questions to <a href="mailto:discuss@rai.apache.org">discuss@rai.apache.org</a>.</strong></p>
-<h2>Guidance</h2>
-<p>The following pages provide community guidance on using AI in Apache projects. They cover AI-generated code, copyright and regulatory considerations, tool-use risk, and key policy recommendations. For the authoritative Foundation legal policy on contributing AI-generated content, see the <a href="https://www.apache.org/legal/generative-tooling.html">ASF Generative Tooling Guidance</a>.</p>
+      <h2>Guidance</h2>
+<p>The pages below share practical community best practices from the Apache Responsible AI initiative on using AI in Apache projects. They are community guidance rather than Foundation policy, and individual Apache projects remain self-governing under the Apache Way. For Foundation legal and licensing baselines on AI-assisted contributions, see the <a href="https://www.apache.org/legal/generative-tooling.html">ASF Generative Tooling Guidance</a>.</p>
 <table>
 <thead>
 <tr>
@@ -129,21 +122,34 @@ policy.  Direct any questions to <a href="mailto:discuss@rai.apache.org">discuss
 <td>Guidelines for contributing code generated with AI tools to an Apache project</td>
 </tr>
 <tr>
-<td><a href="us-copyright-law.html">US copyright law and AI</a></td>
-<td>Thaler v. Perlmutter, US Copyright Office guidance, and what they mean for Apache contributors</td>
+<td><a href="ai-tool-usage.html">AI tool usage</a></td>
+<td>Account-holder vendor rules, input confidentiality, indemnity, and operational considerations</td>
 </tr>
 <tr>
-<td><a href="eu-ai-act.html">EU AI Act and copyright</a></td>
-<td>EU AI Act timelines, transparency rules, and implications for ASF projects</td>
-</tr>
-<tr>
-<td><a href="policy-recommendations.html">Policy recommendations</a></td>
-<td>Key recommendations for AI-assisted contributions</td>
-</tr>
-<tr>
-<td><a href="tool-use-risk.html">Tool-use risk for AI assistants</a></td>
-<td>Account-holder vendor rules vs what a release can carry</td>
+<td><a href="agents-md.html">AI agents and AGENTS.md</a></td>
+<td>Practical guardrails for repository <code>AGENTS.md</code> files</td>
 </tr></tbody></table>
+<h2>Quick checklist for contributors</h2>
+<ol>
+<li>
+<p><strong>Follow your project's disclosure practices.</strong> Check whether the project asks contributors to disclose AI assistance (for example, in pull request descriptions or via optional commit trailers such as <code>Generated-by:</code> or <code>Assisted-by:</code>). Individual PMCs decide what convention, if any, works best for their workflow; <code>Signed-off-by:</code> should remain reserved for humans rather than AI tools.</p>
+</li>
+<li>
+<p><strong>Check the tool's terms of use.</strong> Confirm that the terms governing your exact tool, tier, and feature place no restrictions on the output inconsistent with the Open Source Definition and grant you sufficient rights to contribute the output under the Apache License 2.0. See the <a href="https://www.apache.org/legal/generative-tooling.html#checking-tool-terms">ASF Generative Tooling Guidance</a> and <a href="ai-tool-usage.html">AI tool usage</a>.</p>
+</li>
+<li>
+<p><strong>Check for third-party material.</strong> Ensure the output either includes no third-party copyrighted material or only includes material under an Apache-2.0-compatible license with proper attribution. See <a href="ai-generated-code.html">AI-generated code in Apache projects</a>.</p>
+</li>
+<li>
+<p><strong>Do not rely on non-copyrightability alone.</strong> Under US law, only natural persons can be authors, so purely AI-generated material may not receive copyright protection. Because copyrightability of AI output remains unsettled across jurisdictions, meeting the tool-terms and third-party material conditions in the <a href="https://www.apache.org/legal/generative-tooling.html">ASF Generative Tooling Guidance</a> is the sounder basis for contributing.</p>
+</li>
+<li>
+<p><strong>Maintain human oversight and editorial control.</strong> You are responsible for what you commit. Review AI-generated code, understand it, and be able to explain what it does. For projects using coding agents, see <a href="agents-md.html">AI agents and AGENTS.md</a>.</p>
+</li>
+<li>
+<p><strong>Review or label public AI-generated text.</strong> When publishing AI-generated text publicly (such as project announcements, blog posts, release notes, or website content), have a human review and take responsibility for it before publication, or label it clearly as AI-generated. See the <a href="https://www.apache.org/legal/generative-tooling.html">ASF Generative Tooling Guidance</a>.</p>
+</li>
+</ol>
 <h2>Related</h2>
 <table>
 <thead>
@@ -169,8 +175,6 @@ policy.  Direct any questions to <a href="mailto:discuss@rai.apache.org">discuss
 <td><a href="get-involved.html">Get involved</a></td>
 <td>Join the discussion and contribute</td>
 </tr></tbody></table>
-<p><em>These pages are guidance, not binding policy. Individual Apache projects
-remain self-governing and may adopt what is useful to them.</em></p>
 
     </div>
   </div>
@@ -191,7 +195,7 @@ remain self-governing and may adopt what is useful to them.</em></p>
           <h4>Participate</h4>
           <ul>
             <li><a href="get-involved.html">Get involved</a></li>
-            <li><a href="https://lists.apache.org/list.html?discuss@rai.apache.org">Mailing list</a></li>
+            <li><a href="https://lists.apache.org/list.html?general@rai.apache.org">Mailing list</a></li>
             <li><a href="https://infra.apache.org/slack.html">ASF Slack</a></li>
             <li><a href="https://github.com/apache/rai-site">Source repository</a></li>
           </ul>
