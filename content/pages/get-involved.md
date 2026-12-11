@@ -40,6 +40,11 @@ Pelican.
 
 Changes are sent to the **site-notify@rai.apache.org** mailing list.
 
+## Work with us
+
+We're hiring an [AI Platform Engineer](careers.html) to build the LLM gateway and agent
+workbench behind the initiative's platform.
+
 ## Help build the initiative
 
 The initiative brings together contributors from across the Foundation — Infrastructure,

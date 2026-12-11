@@ -5,6 +5,8 @@ News items will be shared on the [general@rai.apache.org](https://lists.apache.o
 
 Our own writing lives on the [blog](blog/); this page collects it alongside coverage elsewhere.
 
+- We're hiring! [AI Platform Engineer](careers.html) — help build the Foundation's LLM
+  gateway and agent workbench, contract through April 2027
 - [Apache LLMAO: metered access to LLMs for ASF projects](blog/llmao-metered-access-to-llms.html)
   — Why the Foundation built llm.apache.org, and the choices that shaped it
 - Apache SpamAssassin leverages AI Open Source ecosystem support program to [harden its v4.0.3 release in record time](blog/apache-spamassasin-ai-open-source.html).
