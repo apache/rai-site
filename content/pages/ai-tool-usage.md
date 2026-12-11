@@ -83,10 +83,20 @@ Contributors may be restricted from using a specific tool for reasons completely
 
 ## Practical advice for PMCs
 
-* Direct licensing questions about a tool's terms (including AUP or non-compete clauses that mention generated outputs) to [legal-discuss@apache.org](https://www.apache.org/foundation/mailinglists.html#foundation-legal) rather than trying to resolve them informally in a project thread.
-* If your project sits in a vendor's product lane, note practical tool-selection recommendations plainly in the project's contributor docs (for example, recommending a different assistant for patches in that repository).
-* Keep runtime vendor neutrality (which models the software supports calling) separate from which assistant a committer used to write a patch.
-* Point contributors to this page for operational tool-use questions (confidentiality, secrets, workflows), and to [legal-discuss@apache.org](https://www.apache.org/foundation/mailinglists.html#foundation-legal) when there is a question about whether output can be licensed under ALv2.
+* Keep technical pull request review separate from unresolved foundation-wide vendor-terms questions. Avoid improvising ad-hoc legal rulings in individual project threads; instead, escalate unclear clauses (including AUP or non-compete clauses that mention generated outputs) to [legal-discuss@apache.org](https://www.apache.org/foundation/mailinglists.html#foundation-legal) using the checklist below.
+* If your project sits in a vendor's product lane, note practical tool-selection recommendations plainly in `CONTRIBUTING.md` or `AGENTS.md` (for example, recommending alternative vendors or permissively licensed open-weight models for patches in that repository).
+* Keep runtime vendor neutrality (which models the software supports calling) separate from which assistant a contributor used to write a patch.
+* Point contributors to this page for operational setup, workspace hygiene, and tool selection, and to [legal-discuss@apache.org](https://www.apache.org/foundation/mailinglists.html#foundation-legal) when there is a question about whether output can be licensed under ALv2.
+
+## Escalating unclear terms to ASF Legal
+
+When a clause in a vendor's terms of use, AUP, or plan description raises a licensing question, sending a concrete, self-contained question to [legal-discuss@apache.org](https://www.apache.org/foundation/mailinglists.html#foundation-legal) helps ASF Legal give a clear answer that other projects can reuse rather than repeating informal debates in separate pull requests. Include five details:
+
+1. **Exact tool, tier, and access path:** the tool name, plan (free, consumer, commercial, API, enterprise, or evaluation), and how you access it (web app, IDE plugin, direct API, or open-source client backed by a hosted model).
+2. **Clause text and source:** a link to the governing terms (with effective date, if shown) and the exact quoted wording of the clause.
+3. **Project context:** what the Apache project builds (for example, general infrastructure versus an AI agent, chatbot, or training framework).
+4. **Timing:** whether you are evaluating a tool before using it or reviewing a contribution that has already been submitted.
+5. **Specific concern:** which output right or downstream use under Apache-2.0 or the Open Source Definition appears restricted.
 
 ## Relationship to ASF Legal guidance
 
