@@ -1,10 +1,6 @@
 Title: AI-generated code in Apache projects
 license: https://www.apache.org/licenses/LICENSE-2.0
 
-## DRAFT DOCUMENT
-
-**This document is an UNOFFICIAL DRAFT and should not be considered official policy. Substantial changes may be made before being published as an official policy. Direct any questions to discuss@rai.apache.org.**
-
 ## Contributing AI-generated code to Apache projects
 
 Apache contributors increasingly use AI tools (such as GitHub Copilot, Claude, Cursor, and other large language model assistants) to help generate code, fix bugs, write documentation, and review pull requests. When the code you contribute to an Apache project has been significantly generated or modified by an AI tool, there are practical and legal considerations to keep in mind.
@@ -41,20 +37,20 @@ If you use AI as an assistive tool (much like using a compiler, a linter, or an 
 
 ## Conditions for contributing AI-generated code
 
-Before contributing code that was significantly generated or modified by an AI tool, consider the following:
+Before contributing code generated or modified with an AI tool, consider the following:
 
 1. **Check the tool's terms of service.** Confirm that the tool's terms place no restrictions on the output inconsistent with the Open Source Definition and grant you sufficient rights to contribute the output under the Apache License 2.0.
 
-2. **Check for third-party material.** AI models can reproduce snippets from copyrighted training data. Ensure the output either includes no third-party material, uses any included third-party material under an Apache-2.0-compatible license with proper attribution, or is not copyrightable subject matter (note that meeting the first two conditions is the sounder route, since copyrightability of AI output remains unsettled across jurisdictions). Using tools with similarity checks or code scanning helps gain reasonable certainty here.
+2. **Check for third-party material.** AI models can reproduce snippets from copyrighted training data. Ensure the output either includes no third-party material, uses any included third-party material under an Apache-2.0-compatible license with proper attribution, or is not copyrightable subject matter (and would not be even if produced by a human; note that meeting the first two conditions is the sounder route, since copyrightability of AI output remains unsettled across jurisdictions). Using tools with similarity checks or code scanning helps gain reasonable certainty here.
 
 3. **Review and understand the output.** You are responsible for what you commit. Read the AI-generated code, verify it is correct, and be able to explain what it does.
 
-4. **Follow project disclosure practices.** Check whether the project you are contributing to asks for AI disclosure (for example, in the pull request description or via an optional commit trailer). See [Policy recommendations](policy-recommendations.html) for details.
+4. **Follow project disclosure practices.** Check whether the project you are contributing to asks for AI disclosure (for example, in the pull request description or via an optional commit trailer). See [Best practices](best-practices.html) for details.
 
 ## Further reading
 
 * See the [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html) for the official ASF legal policy.
-* See [US copyright law and AI](us-copyright-law.html) for the full legal context.
-* See [Policy recommendations](policy-recommendations.html) for a summary of key recommendations.
+* See [AI tool usage](ai-tool-usage.html) for operational and account-holder considerations.
+* See [AI agents and AGENTS.md](agents-md.html) for practical repository guardrails.
 
 *Back to [Best practices](best-practices.html).*
