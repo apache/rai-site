@@ -20,6 +20,14 @@ AI tools, vendor plans, confidentiality controls, and project workflows evolve r
 
 Individual projects remain self-governing. Nothing here vetoes a commit or replaces PMC review.
 
+## Checking your setup before you start
+
+The [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html#checking-tool-terms) explains the legal baseline for reviewing a tool's terms under condition 1. In day-to-day development, checking your setup takes three practical steps:
+
+* **Identify every layer in your stack.** Governing terms often differ across consumer web apps, IDE extensions, direct API keys, and employer enterprise seats. If you run an open-source coding agent or local client backed by a commercial API or hosted model, check both the client's setup and the upstream model license or provider API terms, along with any beta, preview, or evaluation addenda.
+* **Watch for red-flag wording anywhere in the terms.** Restrictions that affect generated output do not always live under an "Output Ownership" section. Look across service terms, plan descriptions, and AUPs for wording such as "personal, non-commercial, or evaluation use only", bans on using "service or outputs" to build competing products or models, obligations to preserve embedded watermarks or vendor notices, or limits on redistributing generated code.
+* **Verify privacy and retention settings for the exact interface.** Opt-out controls for model training or data retention sometimes apply only to a web UI or only to API calls, rather than across all surfaces of the same account.
+
 ## Choosing a tool for your work
 
 Many vendor terms forbid using their *service or outputs* to develop competing models or products, or to train or distill other models. Because a clause that restricts *outputs* can raise a condition 1 question under the [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html), **do not assume a compete clause or AUP is outside Legal scope.** Whether a specific clause satisfies condition 1 is for `legal-discuss@apache.org` to decide.
@@ -34,13 +42,13 @@ Most ASF work is libraries, servers, formats, data systems, build tools, and sim
 
 Some vendors forbid using their *service or outputs* to develop (or help anyone develop) machine-learning models or products that compete with them, directly or indirectly.
 
-If the Apache project you are touching is itself a general assistant, a coding-agent workspace, a hosted chatbot, or another product that a reasonable reader would put in that vendor's current catalog, **do not use that vendor as the assistant for that work.** Use a different tool whose terms you can satisfy, or write the change by hand. If you have a question about whether a vendor's non-compete or output clause satisfies condition 1 for a contribution, raise it on `legal-discuss@apache.org`.
+If the Apache project you are touching is itself a general assistant, a coding-agent workspace, a hosted chatbot, or another product that a reasonable reader would put in that vendor's current catalog, **do not use that vendor as the assistant for that work.** Practical alternatives include switching to a vendor outside that product lane whose terms you can satisfy, using a permissively licensed open-weight model running locally or on self-hosted infrastructure, or writing the change by hand. If you have a question about whether a vendor's non-compete or output clause satisfies condition 1 for a contribution, raise it on `legal-discuss@apache.org`.
 
 Examples that *may* sit in this bucket, depending on the vendor's current catalog: incubating agent workspaces, general-purpose coding agents, or hosted ASF-operated assistants.
 
 ### 3. Training, distillation, and synthetic corpora
 
-Using a vendor's outputs as training data, preference data, or distillation targets for another model is restricted by almost every frontier vendor's terms. Do not use vendor outputs for those purposes unless the governing terms clearly allow it and any licensing implications have been checked under ASF Legal guidance.
+Using a vendor's outputs as training data, preference data, or distillation targets for another model is restricted by almost every frontier vendor's terms. Do not use vendor outputs for those purposes unless the governing terms clearly allow it and any licensing implications have been checked under ASF Legal guidance. When building datasets or benchmarks, prefer open, appropriately licensed corpora instead of frontier vendor outputs.
 
 ## Other operational risks to watch for
 
@@ -50,7 +58,7 @@ Even after confirming that a tool's terms satisfy the ASF Generative Tooling Gui
 
 Many hosted AI services use your prompts, uploaded files, and generated responses to train or improve their models, especially on free tiers, and some allow human reviewers to inspect them. Paid and enterprise tiers often provide stronger commitments or opt-out controls, but you need to verify what applies to your login.
 
-Treat anything you paste into a hosted AI service as potentially retained and read. Do not paste credentials or embargoed security reports into third-party hosted tools, and do not paste private mailing-list discussions, personal data, or other non-public ASF material unless sharing it is authorized and the service's retention and training terms for your plan are appropriate.
+Treat anything sent to a hosted AI service as potentially retained and read. Modern coding agents and IDE assistants often index or read files across the working directory automatically, not only text you manually paste. Keep credentials (such as `.env` files or API tokens), embargoed security patches and vulnerability reports, private mailing-list discussions, personal data, and other non-public ASF material out of third-party hosted tools unless sharing is authorized and the service's retention and training terms for your plan are appropriate.
 
 Privacy and prompt-retention terms do not by themselves settle output licensing: a service with strong confidentiality commitments can still restrict its output, and any training or data-use clause that also limits your rights in generated output must still be evaluated under condition 1.
 
