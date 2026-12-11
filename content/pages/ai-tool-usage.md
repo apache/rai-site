@@ -3,61 +3,48 @@ license: https://www.apache.org/licenses/LICENSE-2.0
 
 ## What this page is (and is not)
 
-This page covers practical **AI tool usage considerations**: conditions a vendor places on the *person using the tool* (the account holder), along with confidentiality, indemnity, and external-policy considerations around using an AI service. Those conditions can include acceptable-use rules, compete clauses, data retention or model training on prompts, rate limits, account termination, and vendor indemnity terms.
+This page covers practical **AI tool usage considerations** that apply alongside ASF legal requirements: choosing an appropriate tool for the work, protecting confidential or non-public material, understanding vendor indemnity and account risks, and handling external policies outside a vendor's terms.
 
-This page is **not** ASF legal policy on whether generated output can be contributed under the Apache License 2.0. That question is governed by the [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html), which asks whether a tool's terms restrict **output** in ways inconsistent with the Open Source Definition or prevent you from licensing the contribution under Apache-2.0. Account-level usage rules bind the contributor's account or workflow; they do not travel with the output into an Apache release.
+This page is **not** ASF legal policy on whether generated output can be contributed under the Apache License 2.0. That question is governed by the [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html), including its tool-terms checklist (condition 1), third-party material requirements (condition 2), and contributor obligations under the ICLA (including section 5).
 
-Keep the two questions separate:
+When reviewing a vendor's terms, judge each clause by its **effect on the generated output and your right to contribute it under Apache-2.0**, not by how the clause is worded or labeled. A rule placed in an acceptable-use policy (AUP), service-terms section, or plan description can still restrict what you may do with generated output. Whether any restriction on output satisfies condition 1 is for ASF Legal (`legal-discuss@apache.org`) to decide, not this page.
 
-| Question                                                                                                      | Who it binds                     | Where it lives                                                                          |
-| ------------------------------------------------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------- |
-| Can this output be contributed and released under ALv2?                                                       | The contribution / the release   | [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html) |
-| Can *I* use this vendor for *this* work safely without violating my account terms, confidentiality, or rules? | The account holder / contributor | This page (RAI best practices)                                                          |
-
-A vendor shutting off someone's login does not change the license of `httpd`, Spark, or any other Apache tree. Downstream users of an ALv2 release do not inherit the contributor's vendor acceptable-use policy (AUP).
+| Question                                                                                                     | Where it lives                                                                          |
+| ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Do the tool's terms allow contributing and releasing this output under ALv2?                                 | [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html) |
+| What operational, confidentiality, account, or tool-selection risks apply to using this service for my work? | This page (RAI best practices)                                                          |
 
 ## Why this is a RAI topic
 
-Vendor catalogs and acceptable-use policies change frequently without changing the license of any Apache artifact. RAI can maintain living operational guidance on choosing and using AI tools safely without turning every vendor policy update into a Foundation-wide legal reclassification.
+AI tools, vendor plans, confidentiality controls, and project workflows evolve rapidly. RAI maintains living operational guidance on choosing and using AI tools safely, while legal questions about whether a tool's terms allow contributing generated output remain with ASF Legal.
 
 Individual projects remain self-governing. Nothing here vetoes a commit or replaces PMC review.
 
-## Three kinds of work (vendor compete clauses)
+## Choosing a tool for your work
 
-When you pick an assistant, look at what you are building, not only at the tool's marketing page.
+Many vendor terms forbid using their *service or outputs* to develop competing models or products, or to train or distill other models. Because a clause that restricts *outputs* can raise a condition 1 question under the [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html), **do not assume a compete clause or AUP is outside Legal scope.** Whether a specific clause satisfies condition 1 is for `legal-discuss@apache.org` to decide.
+
+From a practical tool-selection perspective, look at what you are building before choosing an assistant:
 
 ### 1. Ordinary Apache software
 
-Most ASF work is libraries, servers, formats, data systems, build tools, and the like. Using an AI coding assistant on that work is ordinary tool use, in the same family as an IDE or a compiler. A vendor "do not compete with us" clause does not turn that output into a restricted artifact, and it does not reach through ALv2 to later users of the release.
-
-Examples: Spark, HTTP Server, Kafka, Flink (the engine, not an agent-product overlay), Tomcat, Maven.
+Most ASF work is libraries, servers, formats, data systems, build tools, and similar infrastructure (for example, Spark, HTTP Server, Kafka, Tomcat, or Maven) that sits outside a frontier AI vendor's product lane. Even for ordinary Apache software, verify the governing terms for your exact tool, tier, and feature under [What should I check in a generative AI tool's terms of use?](https://www.apache.org/legal/generative-tooling.html#checking-tool-terms). If a clause restricts how generated output may be used, ask on `legal-discuss@apache.org` before contributing.
 
 ### 2. Work in a vendor's product lane
 
-Some vendors forbid using their *service or outputs* to develop (or help anyone develop) machine-learning models or products that compete with them, directly or indirectly. That rule binds the account holder.
+Some vendors forbid using their *service or outputs* to develop (or help anyone develop) machine-learning models or products that compete with them, directly or indirectly.
 
-If the Apache project you are touching is itself a general assistant, a coding-agent workspace, a hosted chatbot, or another product that a reasonable reader would put in that vendor's current catalog, **do not use that vendor as the assistant for that work.** Use a different model or write the change by hand.
+If the Apache project you are touching is itself a general assistant, a coding-agent workspace, a hosted chatbot, or another product that a reasonable reader would put in that vendor's current catalog, **do not use that vendor as the assistant for that work.** Use a different tool whose terms you can satisfy, or write the change by hand. If you have a question about whether a vendor's non-compete or output clause satisfies condition 1 for a contribution, raise it on `legal-discuss@apache.org`.
 
-For an account-only vendor rule, this is a "pick another tool" problem rather than a licensing defect in the tree: the contributor should not generate patches with a vendor they would be competing with. If a vendor's terms restrict the generated output itself rather than only account use, raise it on `legal-discuss@apache.org`.
-
-Examples that *may* sit in this bucket, depending on the vendor's current catalog: incubating agent workspaces, general-purpose coding agents, hosted ASF-operated assistants. A harness that *calls* many vendors, including the one in question, is usually the opposite of competing with that vendor.
+Examples that *may* sit in this bucket, depending on the vendor's current catalog: incubating agent workspaces, general-purpose coding agents, or hosted ASF-operated assistants.
 
 ### 3. Training, distillation, and synthetic corpora
 
-Using a vendor's outputs as training data, preference data, or distillation targets for another model is restricted by almost every frontier vendor's terms. Do not do that with vendor outputs unless that vendor's terms clearly allow it. This is independent of cases 1 and 2.
-
-## What a compete-style AUP does *not* do
-
-* It does not place a field-of-use restriction on software that later ships under ALv2.
-* It does not mean "someone could use this Apache release to compete, therefore the original assistant use was a breach." Third parties have always been free to take Apache software and compete with anyone. That is the license.
-* It does not oblige downstream recipients to hold an account with the vendor, accept the vendor's terms, or refrain from competing.
-* It does not change because the vendor later acquires an unrelated company or launches an unrelated product. If the *project you are editing today* is not in their lane today, case 1 still applies.
-
-"Indirectly" and "assist anyone" in vendor AUPs are read here as the act of using *that service* to help build a competing product. Publishing ordinary ALv2 software is not that act.
+Using a vendor's outputs as training data, preference data, or distillation targets for another model is restricted by almost every frontier vendor's terms. Do not use vendor outputs for those purposes unless the governing terms clearly allow it and any licensing implications have been checked under ASF Legal guidance.
 
 ## Other operational risks to watch for
 
-Beyond compete clauses, a vendor's terms and your own environment raise practical considerations that are separate from whether output can be licensed under ALv2:
+Even after confirming that a tool's terms satisfy the ASF Generative Tooling Guidance, a vendor's service and your own environment raise practical considerations:
 
 ### Input confidentiality and training on prompts
 
@@ -65,7 +52,7 @@ Many hosted AI services use your prompts, uploaded files, and generated response
 
 Treat anything you paste into a hosted AI service as potentially retained and read. Do not paste credentials or embargoed security reports into third-party hosted tools, and do not paste private mailing-list discussions, personal data, or other non-public ASF material unless sharing it is authorized and the service's retention and training terms for your plan are appropriate.
 
-This is a confidentiality question, not an output-licensing one: a service that trains on prompts can still have unrestricted output terms, and a service that does not train on prompts can still restrict output.
+Privacy and prompt-retention terms do not by themselves settle output licensing: a service with strong confidentiality commitments can still restrict its output, and any training or data-use clause that also limits your rights in generated output must still be evaluated under condition 1.
 
 ### Indemnity is not a licensing clearance
 
@@ -79,25 +66,25 @@ Contributors may be restricted from using a specific tool for reasons completely
 
 ## Practical advice for contributors
 
-1. **Read the terms that govern your own login.** Consumer, free, API, and enterprise tiers often differ, and vendor terms change frequently. Check the terms that apply to the exact tier, model, and features you actually use.
-2. **Match the tool to the work.** Case 1: use an assistant whose output terms meet the ASF Generative Tooling Guidance. Case 2: switch vendors or do not use an assistant. Case 3: do not use vendor outputs as training data.
+1. **Read the terms that govern your own login.** Consumer, free, API, and enterprise tiers often differ, and vendor terms change frequently. Check the terms that apply to the exact tier, model, and features you actually use, and judge clauses by their effect on generated output rather than their section headings.
+2. **Match the tool to the work.** Verify output terms under the [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html#checking-tool-terms) for every contribution. Avoid using a vendor's assistant on projects in that vendor's product lane, and do not use vendor outputs as model training or distillation data unless explicitly permitted.
 3. **You still own the commit.** Review the output, verify it is correct, and do not commit what you cannot explain. Follow the project's usual review rules.
-4. **Disclose as the project asks.** See [Best practices](best-practices.html). Optional disclosure notes or trailers (such as `Generated-by:` or `Assisted-by:`) document how a patch was made and are not an admission that a vendor's AUP rides with the file.
+4. **Disclose as the project asks.** See [Best practices](best-practices.html). Optional disclosure notes or trailers (such as `Generated-by:` or `Assisted-by:`) document how a patch was made and help maintainers review changes.
 5. **Keep secrets and private lists out of prompts.** Sending embargoed security reports or private ASF discussions to a hosted vendor is an operational and confidentiality risk.
-6. **Account loss is personal.** Termination or indemnity clauses in a vendor's terms are risks to the person who accepted them, not defects in the Apache release. If a vendor's account risk is unacceptable to you, use another tool.
+6. **Weigh account and commercial risks.** Terms that do not affect the output or your right to contribute it under Apache-2.0 (such as rate limits, account termination, or lack of vendor indemnity) remain personal operational risks to the contributor. If those terms are unacceptable to you, use another tool.
 
 ## Practical advice for PMCs
 
-* Do not treat a contributor's vendor AUP as a third-party license on the source tree.
-* If your project sits in case 2 for a named vendor, note it plainly in the project's contributor docs (for example, recommending a different assistant for patches in that repository).
+* Direct licensing questions about a tool's terms (including AUP or non-compete clauses that mention generated outputs) to [legal-discuss@apache.org](https://www.apache.org/foundation/mailinglists.html#foundation-legal) rather than trying to resolve them informally in a project thread.
+* If your project sits in a vendor's product lane, note practical tool-selection recommendations plainly in the project's contributor docs (for example, recommending a different assistant for patches in that repository).
 * Keep runtime vendor neutrality (which models the software supports calling) separate from which assistant a committer used to write a patch.
-* Point contributors to this page for operational tool-use questions, and to [legal-discuss@apache.org](https://www.apache.org/foundation/mailinglists.html#foundation-legal) when there is a genuine question about whether output can be licensed under ALv2.
+* Point contributors to this page for operational tool-use questions (confidentiality, secrets, workflows), and to [legal-discuss@apache.org](https://www.apache.org/foundation/mailinglists.html#foundation-legal) when there is a question about whether output can be licensed under ALv2.
 
 ## Relationship to ASF Legal guidance
 
-The authoritative legal baseline for contributing AI-generated content is the [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html) (including [What should I check in a generative AI tool's terms of use?](https://www.apache.org/legal/generative-tooling.html#checking-tool-terms)), which focuses on output ownership, restrictions that travel with the output into releases, and third-party material.
+The authoritative legal baseline for contributing AI-generated content is the [ASF Generative Tooling Guidance](https://www.apache.org/legal/generative-tooling.html) (including [What should I check in a generative AI tool's terms of use?](https://www.apache.org/legal/generative-tooling.html#checking-tool-terms)), which covers tool-terms requirements (condition 1), third-party material requirements (condition 2), and contributor obligations under the ICLA (including section 5).
 
-Updates to this page belong on `general@rai.apache.org`. Questions about whether a given output is contributable under ALv2 belong on `legal-discuss@apache.org`.
+Updates to this page belong on `general@rai.apache.org`. Questions about whether a tool's terms or a given output meet ASF requirements belong on `legal-discuss@apache.org`.
 
 ## Further reading
 
