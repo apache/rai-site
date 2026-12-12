@@ -1,0 +1,251 @@
+<!doctype html>
+<html class="no-js" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Platform Engineer - Apache Responsible AI</title>
+<link rel="icon" href="images/rai-fins.svg" type="image/svg+xml">
+<link rel="shortcut icon" href="https://apache.org/favicons/favicon.ico">
+<meta name="description" content="The Apache Software Foundation Responsible AI initiative">
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/fontawesome.all.min.css" rel="stylesheet">
+<link href="css/headerlink.css" rel="stylesheet">
+<link href="css/app.css" rel="stylesheet">
+<link href="highlight/github.min.css" rel="stylesheet">
+<script src="highlight/highlight.min.js"></script>
+<script src="js/mermaid.min.js"></script>
+<!-- pagefind search -->
+<link href="_pagefind/pagefind-ui.css" rel="stylesheet">
+<script src="_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', (event) => {
+      new PagefindUI({ element: "#pagefind-search", bundlePath: "_pagefind/" });
+  });
+  var pageTitle = '';
+  if(pageTitle === '404'){
+      window.addEventListener('DOMContentLoaded', (event) => {
+          new PagefindUI({ element: "#page-404-search", bundlePath: "_pagefind/" });
+      });
+  }
+</script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "default"
+  });
+</script>  </head>
+  <body class="d-flex flex-column h-100">
+<!-- nav bar -->
+<nav class="navbar navbar-expand-lg navbar-light rai-nav fixed-top" aria-label="Responsible AI Navigation">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">
+      <img class="rai-mark" src="images/rai-fins.svg" alt="" aria-hidden="true">
+      <img class="rai-wordmark" src="images/rai-wordmark.svg" alt="Responsible AI Initiative">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarADP" aria-controls="navbarADP" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarADP">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="what-we-do.html">What we do</a></li>
+        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="strategy.html">Strategy</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">Best practices</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="best-practices.html">Overview</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="ai-generated-code.html">AI-generated code</a></li>
+            <li><a class="dropdown-item" href="ai-tool-usage.html">AI tool usage</a></li>
+            <li><a class="dropdown-item" href="agents-md.html">AI agents (AGENTS.md)</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="get-involved.html">Get involved</a></li>
+        <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="whats-new.html">What's
+            New</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog/">Blog</a></li>
+        <li class="nav-item dropdown">
+          <a href="javascript:void(0)" class="nav-link dropdown-toggle hidden-xs" role="button" data-bs-toggle="dropdown"><span class="fa-solid fa-magnifying-glass" aria-hidden="true"></span> Search</a>
+          <ul class="search-form dropdown-menu">
+            <li>
+              <div id="pagefind-search" class="input-group" style="width: 100%; padding: 0 5px;"></div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item me-lg-3 my-2 my-lg-0">
+          <a class="rai-support" href="https://apache.org/foundation/initiatives/responsibleai">Support the initiative</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            The ASF
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="https://www.apache.org/">Foundation</a></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/rai-site/">Website repository</a></li>
+            <li><a class="dropdown-item" href="https://lists.apache.org/list.html?general@rai.apache.org">Mailing list archive</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/licenses/">License</a></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/foundation/thanks.html">Thanks</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/security/">Security</a></li>
+            <li><a class="dropdown-item" href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy policy</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>    <main class="flex-shrink-0">
+      <div>
+<!-- page contents -->
+<div id="contents">
+  <div class="bg-white rounded">
+    <div class="mx-auto">
+      <h1>AI Platform Engineer</h1>
+      <h2>OPEN</h2>
+<p>$120,000 to $150,000 annualized &mdash; Contract through April 2027</p>
+<p>This is your chance to build the AI platform for a public benefit open source software foundation.</p>
+<ul>
+<li>This role is open to permanent residents of the US; residents of other nations may be considered.</li>
+<li>You will work with the ASF as an independent contractor.</li>
+<li>Remote, with core hours overlapping the rest of the team.</li>
+<li>There is no expectation of travel.</li>
+</ul>
+<h2>Why this role?</h2>
+<p>Thousands of Apache contributors are adopting AI tooling one personal account at a time, raising the question of how a large and globally distributed organization can provide simple and effective access to modern code and security assistance to its teams. We are building the answer in the open with the AI platform at the ASF.</p>
+<p>You will be paid to contribute to the ASF, a foundation dedicated to open source software. The platform you build will be used by hundreds of Apache projects and released for anyone else to run. In addition to this core proposition, you will be able to:</p>
+<ul>
+<li>Set your own schedule and work remotely.</li>
+<li>Work in a small team, collaborating with dedicated colleagues.</li>
+<li>See your code released under the Apache License 2.0.</li>
+<li>Work on an AI-native team building a world-class solution.</li>
+</ul>
+<h2>What you will build</h2>
+<p>Two services with user-facing layers, and use cases and pipelines for projects.</p>
+<p><strong>LLM gateway</strong>: One governed path to every model the Foundation uses, with budgeting, metering, routing, monitoring, and analytics.</p>
+<p><strong>Agent workbench</strong>: Self-serve agent pipelining with memory, providing chained, re-usable agents and their outputs in defined workloads.</p>
+<p><strong>Use cases</strong>: Security scanning, repository health, issue triage and patching.</p>
+<p>The platform is being built out now. Some of it is in production carrying real work, some is a proof of concept, and some is a design document. You will be trusted to carry developing concepts into production.</p>
+<h2>Requirements</h2>
+<p>You must have documented experience as an AI-focused software engineer with experience building tooling users rely on. You must have strong experience with CI/CD, Git, web development, and at least one relational or document database in production. You must have your own open source track record, and fluent written and spoken English.</p>
+<p>You should be comfortable working on a system where the right answer is often "adopt the upstream rather than build our own", and where decisions get written down and argued in public before they are made.</p>
+<p>You must have experience wrangling LLMs to do what you need them to, within defined limits of operation.</p>
+<h2>Bonus experience</h2>
+<p>In addition to the mandatory criteria above, we prioritize applicants with
+experience in several of the following:</p>
+<ul>
+<li>LLM serving and gateways (LiteLLM, vLLM, Ollama, OpenAI-compatible APIs)</li>
+<li>Agent frameworks, tool calling, and the Model Context Protocol</li>
+<li>Metering, quota, and cost attribution for a shared service</li>
+<li>Document and object stores (DynamoDB, CouchDB, S3, MinIO)</li>
+<li>Relational databases (Postgres, sqlite)</li>
+<li>Authentication and directory services (OAuth, OIDC, LDAP, Authentik)</li>
+<li>Declarative infrastructure (Puppet, NixOS, Terraform)</li>
+<li>GPU deployment and capacity management</li>
+<li>Evaluation: building harnesses around output correctness</li>
+<li>Modern Python development (Pyright, pytest, uv)</li>
+<li>Python web frameworks (flask, quart)</li>
+<li>Lightweight reactive UX (htmx, Svelte, Lit) or React</li>
+</ul>
+<p>Overall, we are looking for engineers who specifically want to work with the ASF, who share our passion for open source, and who understand our policies, mission, and goals for the near future.</p>
+<h2>Location, hours, and eligibility</h2>
+<p>This role is open to permanent residents of the US. There is no visa sponsorship, and you must already have the legal right to work where you live. There will be no expectation of travel outside of the US.</p>
+<p>Permanent residents of other nations may be considered.</p>
+<p>This position is for an independent contractor. You will not be employed by the ASF. Contracts will be set at a fixed agreed USD amount, and paid in USD monthly. You will be responsible for your own taxes and benefits, and will need to provide your own equipment, internet access, workspace, etc.</p>
+<p>The ASF performs background checks on all new contractors. Acceptance of this position requires consenting to this check, which is initiated when you are offered a contract, not before or during interviewing.</p>
+<h2>Your day-to-day</h2>
+<p>Your team will consist of one to two other AI Platform Engineers, including the technical lead of the ASF Responsible AI Initiative, who will be your manager. You will communicate through Slack, including voice meetings, and email. Outside of your team your closest colleagues will be those in ASF Infrastructure and ASF Tooling, with whom you will build a good working rapport and collaborate often.</p>
+<p>The majority of your time will be spent writing code, listening to the needs of your users, operating services, and building AI pipelines.</p>
+<p>Your specific projects will vary, but will serve two primary groups: Apache projects who want useful work done for them without becoming AI experts; and the Infrastructure and Tooling teams, who will rely on the platform for production AI components and pipelines.</p>
+<p>Near-term work includes scaling the LLM gateway and agent workbench to production; building the workloads layer and the agent memory system; and developing self-serve pipelines for projects.</p>
+<h2>About the ASF</h2>
+<p>The ASF exists to provide software for the public good. We believe in the power of community over code, known as The Apache Way. Thousands of people around the world contribute to ASF open source projects every day.</p>
+<p>The ASF manages a network of open source software which includes more than 2200 software code repositories, a global software distribution and mirroring system, change management, issue tracking, and software support for 300+ open source initiatives and more than 10,000 contributors around the world.</p>
+<p>The ASF is a U.S. 501(c)(3) charitable organization funded by individual donations and corporate sponsors, and is run almost exclusively by volunteers who provide support for hundreds of projects. Since 1999, we have provided a framework for intellectual property and financial contributions that enables people around the world to collaborate and deliver freely available software, and millions of end-users to benefit from that software.</p>
+<h2>How to apply</h2>
+<p>Reply to this job posting with your CV and any required information. Please indicate in your CV or in a separate written statement how your core competencies match our stated criteria. Please take special care not to omit this step.</p>
+<p>Send your application via <a href="mailto:vp-rai@apache.org?subject=Application">email</a></p>
+<p>Our interview process is humane and traditional. It will be conducted by ASF staff and members using common video meeting software.</p>
+
+    </div>
+  </div>
+</div>    <!-- footer -->
+    <footer class="rai-footer">
+      <div class="rai-footer-inner">
+        <div>
+          <h4>Initiative</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="what-we-do.html">What we do</a></li>
+            <li><a href="best-practices.html">Best practices</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="blog/">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Participate</h4>
+          <ul>
+            <li><a href="get-involved.html">Get involved</a></li>
+            <li><a href="https://lists.apache.org/list.html?general@rai.apache.org">Mailing list</a></li>
+            <li><a href="https://infra.apache.org/slack.html">ASF Slack</a></li>
+            <li><a href="https://github.com/apache/rai-site">Source repository</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="https://apache.org/foundation/initiatives/responsibleai">Support the initiative</a></li>
+            <li><a href="https://news.apache.org/foundation/entry/the-apache-software-foundation-launches-10m-responsible-ai-initiative-with-initial-1-75m-donation">Announcement</a></li>
+            <li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Foundation</h4>
+          <ul>
+            <li><a href="https://www.apache.org/">apache.org</a></li>
+            <li><a href="https://www.apache.org/licenses/">License</a></li>
+            <li><a href="https://www.apache.org/security/">Security</a></li>
+            <li><a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rai-legal">
+        Copyright 2026, <a href="https://www.apache.org/">The Apache Software Foundation</a>, licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.<br>
+        Apache&reg; and the Apache logo are trademarks or registered trademarks of The Apache Software Foundation.
+      </div>
+    </footer>      </div>
+    </main>
+    <script src="js/bootstrap.bundle.min.js" integrity="sha384-TYMA+uAx4f43rilxPIhmlqA+Vi+xbyMe+YVR3BcL15NyHLqd+7WYNtyBPdayiOPx"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+      function decodeHtmlEntities(str) {
+        const txt = document.createElement("textarea");
+        txt.innerHTML = str;
+        return txt.value;
+      }
+      document.querySelectorAll("pre > code.language-mermaid").forEach((code, i) => {
+        let decoded = decodeHtmlEntities(code.innerHTML);
+        // Normalize whitespace
+        decoded = decoded.replace(/\t/g, "    ");
+        decoded = decoded.replace(/^\s*\n/, "").replace(/\n\s*$/, "");
+        const div = document.createElement("div");
+        div.className = "mermaid";
+        div.textContent = decoded;
+        code.parentElement.replaceWith(div);
+        console.log(`=== Mermaid block ${i} ===`);
+        console.log(decoded);
+      });
+      // Mermaid v10+ runs asynchronously
+      mermaid.run({ querySelector: ".mermaid" })
+        .catch(err => {
+          console.error("Mermaid rendering failed:", err);
+        });
+      });
+    </script>
+    <script>hljs.highlightAll();</script>  </body>
+</html>
