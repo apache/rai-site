@@ -35,7 +35,7 @@ Two services with user-facing layers, and use cases and pipelines for projects.
 
 The platform is being built out now. Some of it is in production carrying real work, some is a proof of concept, and some is a design document. You will be trusted to carry developing concepts into production.
 
-## Is this you?
+## Requirements
 
 You must have documented experience as an AI-focused software engineer with experience building tooling users rely on. You must have strong experience with CI/CD, Git, web development, and at least one relational or document database in production. You must have your own open source track record, and fluent written and spoken English.
 
