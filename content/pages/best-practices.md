@@ -8,7 +8,7 @@ The pages below share practical community best practices from the Apache Respons
 | Page                                                           | Description                                                                                   |
 | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | [AI-generated code in Apache projects](ai-generated-code.html) | Guidelines for contributing code generated with AI tools to an Apache project                 |
-| [AI tool usage](ai-tool-usage.html)                            | Account-holder vendor rules, input confidentiality, indemnity, and operational considerations |
+| [AI tool usage](ai-tool-usage.html)                            | Tool selection, input confidentiality, indemnity, and operational considerations              |
 | [AI agents and AGENTS.md](agents-md.html)                      | Practical guardrails for repository `AGENTS.md` files                                         |
 
 ## Quick checklist for contributors
