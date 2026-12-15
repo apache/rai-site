@@ -3,7 +3,7 @@ license: https://www.apache.org/licenses/LICENSE-2.0
 
 ## OPEN
 
-Up to $150,000 annualized — Contract through April 2027
+Up to $150,000 annualized, based on experience — Contract through April 2027
 
 This is your chance to build the AI platform for a public benefit open source software foundation.
 
