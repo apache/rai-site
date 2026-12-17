@@ -38,7 +38,7 @@
 &lt;p&gt;We were pleased to receive the following message from Sidney Markowitz, former VP and current Project Management Committee (PMC) member of &lt;a href="https://spamassassin.apache.org/"&gt;Apache SpamAssassin&lt;/a&gt;:&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;I just wanted to give you an update on the awesome result that this
-Claude access has resulted in the past six weeks since it arrived.&lt;/p&gt;
+Claude access has resulted in the past eight weeks since it arrived.&lt;/p&gt;
 &lt;p&gt;SpamAssassin has just released version 4.0.3. For the first time ever,
 the test matrix on CPAN is all green, because I was able to track down
 every stubborn intermittent test failure that was never worth it before.
