@@ -12,7 +12,7 @@ The benefits are tangible and substantive, helping ASF Projects accelerate devel
 We were pleased to receive the following message from Sidney Markowitz, former VP and current Project Management Committee (PMC) member of [Apache SpamAssassin](https://spamassassin.apache.org/):
 
 > I just wanted to give you an update on the awesome result that this
-> Claude access has resulted in the past six weeks since it arrived.
+> Claude access has resulted in the past eight weeks since it arrived.
 >
 > SpamAssassin has just released version 4.0.3. For the first time ever,
 > the test matrix on CPAN is all green, because I was able to track down
