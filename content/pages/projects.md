@@ -1,5 +1,4 @@
-Title: Projects
-license: https://www.apache.org/licenses/LICENSE-2.0
+Title: Projects license: https://www.apache.org/licenses/LICENSE-2.0
 
 Dozens of [ASF projects](https://projects.apache.org/projects.html?category) are
 integral to a rapidly-evolving AI ecosystem. Developers rely upon
@@ -11,7 +10,8 @@ Apache Projects and services under the Responsible AI Initiative include:
 
 - [llmao](https://llm.apache.org): free multi-model access for ASF Projects and
   their communities (ASF credentials required)
-- [Gofannon](https://github.com/the-ai-alliance/gofannon): agent workbench at
+- [Governor](https://github.com/apache/rai-governor): ASF’s agent workbench
+  (fork of Gofannon with the blessing from the AI Alliance)agent workbench at
   the [AI Alliance](https://thealliance.ai)
 - [Magpie](https://magpie.apache.org): AI-assisted infrastructure and framework
   for managing Open Source software repositories
