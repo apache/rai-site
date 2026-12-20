@@ -11,8 +11,8 @@ Apache Projects and services under the Responsible AI Initiative include:
 - [llmao](https://llm.apache.org): free multi-model access for ASF Projects and
   their communities (ASF credentials required)
 - [Governor](https://github.com/apache/rai-governor): ASF’s agent workbench
-  (fork of Gofannon with the blessing from the AI Alliance)agent workbench at
-  the [AI Alliance](https://thealliance.ai)
+  (fork of [Gofannon](https://github.com/the-ai-alliance/gofannon) with the
+  blessing from the [AI Alliance](https://thealliance.ai))
 - [Magpie](https://magpie.apache.org): AI-assisted infrastructure and framework
   for managing Open Source software repositories
 - [Sourcelume](https://sourcelume.apache.org): AI model training data provenance
